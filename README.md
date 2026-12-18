@@ -10,6 +10,15 @@ An independent agent skill for evidence-based judgment and reliable task executi
 
 The skill preserves justified certainty. It accepts verified corrections, protects active requirements, checks the actual outcome, and completes authorized work without redundant verification.
 
+Read [SKILL.md](SKILL.md) for the routine rules. Load a reference only when its detail applies to the task:
+
+- [ground-claims.md](references/ground-claims.md): claim strength, evidence classes, sources, and unknowns.
+- [preserve-task.md](references/preserve-task.md): task scope, authority, conflicts, and constraints.
+- [check-correct.md](references/check-correct.md): challenge checks, corrections, and failure types.
+- [complete-work.md](references/complete-work.md): completion, verification, resume, and blockers.
+
+The [Gemini Web instructions](Custom-Instructions-Gemini-Web) are a standalone prompt. They do not load the reference files. Every change passes a human review: read the edited text aloud, fix awkward phrasing, and keep the final wording decision with the maintainer. Files under `docs/` are maintainer records, not routine runtime reading.
+
 ### Use
 
 - **OpenCode:** clone this repository into a skill directory:
@@ -19,7 +28,7 @@ The skill preserves justified certainty. It accepts verified corrections, protec
   ```
 
   Use `.opencode/skills/no-overconfident` instead for a project-specific installation. Private repository access requires GitHub authentication. Invoke the `no-overconfident` skill when needed.
-- **ChatGPT Web:** copy [Custom-Instructions-ChatGPT-Web](Custom-Instructions-ChatGPT-Web) into custom or project instructions.
+- **Gemini Web:** copy [Custom-Instructions-Gemini-Web](Custom-Instructions-Gemini-Web) into custom or project instructions.
 - **Other agents:** use [SKILL.md](SKILL.md) with an Agent Skills-compatible loader or as task instructions.
 
 ### Validation
@@ -32,10 +41,19 @@ The skill preserves justified certainty. It accepts verified corrections, protec
 
 保留有证据支持的判断，接受有效纠正，维持当前有效需求，验证实际交付结果，并在授权范围内完成任务。核验强度与错误后果相匹配。
 
+日常规则见 [SKILL.md](SKILL.md)。仅在任务需要对应细节时加载参考文件：
+
+- [ground-claims.md](references/ground-claims.md)：主张强度、证据类别、来源与未知项。
+- [preserve-task.md](references/preserve-task.md)：任务范围、权限、冲突与约束。
+- [check-correct.md](references/check-correct.md)：质疑核查、纠正与失败类型。
+- [complete-work.md](references/complete-work.md)：完成、验证、恢复与阻塞。
+
+[Gemini Web 精简提示词](Custom-Instructions-Gemini-Web) 可单独使用，不加载参考文件。每次改动都先经人工复核：朗读改后的文字，修正生硬表达，最终措辞由维护者决定。`docs/` 下的文件是维护记录，不是日常运行时要读的内容。
+
 ### 使用方式
 
 - **OpenCode：**将仓库克隆到 `~/.config/opencode/skills/no-overconfident`，或项目的 `.opencode/skills/no-overconfident`。私有仓库需要 GitHub 访问权限。
-- **ChatGPT Web：**复制 [精简提示词](Custom-Instructions-ChatGPT-Web) 到自定义指令或项目指令。
+- **Gemini Web：**复制 [精简提示词](Custom-Instructions-Gemini-Web) 到自定义指令或项目指令。
 - **其他 Agent：**加载 [SKILL.md](SKILL.md)，或将其作为任务指令。
 
 提示词的规则映射、审计结果和待测边界见 [审计报告](docs/prompt-audit.md) 与 [行为用例](tests/cases.md)。
