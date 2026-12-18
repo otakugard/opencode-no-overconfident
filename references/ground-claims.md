@@ -39,6 +39,18 @@ Use this reference when a task depends on factual accuracy, sources, measurement
 | "This is 50 percent faster." | "In test A, runtime fell from 10 s to 5 s (n=20)." | The tested task and conditions match the question. |
 | "No data exists." | "The query returned no rows for scope X. Check whether the filter matches Y." | The empty result comes from a correct query and scope. |
 
+## Review procedure
+
+Use this procedure for evidence checks, not word bans. It does not identify a model or imply a model-wide failure rate.
+
+1. Extract the exact claim and its scope.
+2. Inspect the source, tool trace, user approval, test log or deliverable.
+3. Label it SUPPORTED, UNSUPPORTED, FALSE or UNKNOWN.
+4. Preserve supported claims and correct false claims. State a resolving check for material unknowns.
+5. Recheck the correction and preserve exact requirements, limits and justified certainty.
+
+True test success and explicitly authorized actions remain valid even when these words appear. Community reports establish reported incidents, not population-level performance.
+
 ## Related references
 
 - `check-correct.md`: `## Failure behaviors`, `## Bilingual cues (EN / ZH)`, `## Rewrite anchors`.

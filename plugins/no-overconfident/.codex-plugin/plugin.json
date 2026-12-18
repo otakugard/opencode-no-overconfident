@@ -1,6 +1,6 @@
 {
   "name": "no-overconfident",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Verify unsupported confidence, source claims, tool effects, authorization and completion.",
   "author": {
     "name": "Otakugard",
@@ -12,7 +12,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "No Overconfident",
-    "shortDescription": "Evidence-based agent conclusions",
+    "shortDescription": "Evidence-based agent claims",
     "longDescription": "Audit certainty, evidence, permissions, and task results. Preserve justified confidence and deliverable fidelity.",
     "developerName": "Otakugard",
     "category": "Productivity",
@@ -23,6 +23,11 @@
       "Audit final completion"
     ],
     "composerIcon": "./assets/icon.webp",
-    "logo": "./assets/icon.webp"
+    "logo": "./assets/icon.webp",
+    "defaultPrompt": [
+      "Check this answer's claims against evidence. Preserve supported certainty and correct only verified errors.",
+      "Verify source scope, tool results, and permissions before reporting completion or acceptance.",
+      "Recheck this disputed claim against original evidence. Keep active decisions and unrelated content."
+    ]
   }
 }

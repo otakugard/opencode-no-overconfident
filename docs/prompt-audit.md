@@ -1,5 +1,7 @@
 # Prompt and documentation audit (v1.4.1)
 
+> Historical record: this audit covers an earlier baseline with a 3,500-byte cap, four references, and no plugin packaging. Current alignment records are [semantic-audit.md](semantic-audit.md), [local-verification.md](local-verification.md), and [bibliography.md](bibliography.md).
+
 - Owner: Otakugard
 - Authority: repository maintenance, the user strict size-cap decision, the prompt-audit decoupling decision, the contamination audit decision, and the F08, F13, and F14 resolutions (strict 3,500-byte `SKILL.md` cap, exact baseline wording restoration, detail moves into existing references, and user-approved reference ownership for the 7 added rule groups without a concise `SKILL.md` core). The supplied Gemini 4 constraints audit is advisory input. Prior v1.0.0 through v1.4.0 audits are historical records.
 - Target: [`SKILL.md`](../SKILL.md), [`Custom-Instructions-Gemini-Web`](../Custom-Instructions-Gemini-Web), [`README.md`](../README.md), this record, [`tests/cases.md`](../tests/cases.md), [`tests/verify.py`](../tests/verify.py), and the four reference files under `references/`.

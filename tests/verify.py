@@ -1,5 +1,7 @@
 """Static repository checks. Requires PyYAML and Pillow for development only."""
 from pathlib import Path
+import hashlib
+import json
 import re
 
 import yaml
@@ -15,7 +17,10 @@ reference_names = [
 skill = (root / 'SKILL.md').read_text(encoding='utf-8')
 web = (root / 'Custom-Instructions-Gemini-Web').read_text(encoding='utf-8').rstrip('\n')
 readme = (root / 'README.md').read_text(encoding='utf-8')
-audit = (root / 'docs/prompt-audit.md').read_text(encoding='utf-8')
+docs = {
+    path.relative_to(root).as_posix(): path.read_text(encoding='utf-8')
+    for path in sorted((root / 'docs').glob('*.md'))
+}
 references = {
     name: (root / 'references' / name).read_text(encoding='utf-8')
     for name in reference_names
@@ -28,7 +33,27 @@ skill_bytes = len(skill.encode())
 assert skill_bytes <= 15000, skill_bytes
 assert len(web) <= 1500, len(web)
 assert all(references[name].strip() for name in reference_names)
-assert all('no-hedging' not in text.lower() for text in (skill, web, *references.values()))
+
+# Exactly four canonical runtime references in root and both packaged copies.
+reference_dirs = [
+    root / 'references',
+    root / '.agents/skills/no-overconfident/references',
+    root / 'plugins/no-overconfident/skills/no-overconfident/references',
+]
+for reference_dir in reference_dirs:
+    assert sorted(p.name for p in reference_dir.iterdir()) == sorted(reference_names), reference_dir
+
+# Independence: no upstream format-skill string in README or runtime files.
+independent_files = {
+    'SKILL.md': skill,
+    'Custom-Instructions-Gemini-Web': web,
+    'README.md': readme,
+    **{f'references/{name}': references[name] for name in reference_names},
+}
+for path, text in independent_files.items():
+    assert 'no-hedging' not in text.lower(), path
+
+# Contamination checks cover the four runtime references, SKILL, and Web prompt.
 runtime_files = {
     'SKILL.md': skill,
     'Custom-Instructions-Gemini-Web': web,
@@ -53,55 +78,236 @@ for path, text in runtime_files.items():
 
 
 def relative_links(path, text):
+    targets = re.findall(r'\]\(([^)]+)\)', text)
+    targets += re.findall(r'<img[^>]+src="([^"]+)"', text)
     return [
         target
-        for target in re.findall(r'\]\(([^)]+)\)', text)
-        if not target.startswith(('#', 'https:'))
+        for target in targets
+        if not target.startswith(('#', 'http:', 'https:', 'mailto:'))
     ]
 
 
+# Relative links resolve in SKILL, README, and every docs Markdown file.
 for path, text in (
     ('SKILL.md', skill),
     ('README.md', readme),
-    ('docs/prompt-audit.md', audit),
+    *((f'references/{name}', references[name]) for name in reference_names),
+    *docs.items(),
 ):
     for target in relative_links(path, text):
         assert ((root / path).parent / target).is_file(), (path, target)
 skill_targets = set(relative_links('SKILL.md', skill))
 readme_targets = set(relative_links('README.md', readme))
+expected_reference_targets = {f'references/{name}' for name in reference_names}
+assert {t for t in skill_targets if t.startswith('references/')} == expected_reference_targets
+assert {t for t in readme_targets if t.startswith('references/')} == expected_reference_targets
 for name in reference_names:
     assert f'references/{name}' in skill_targets, name
     assert f'references/{name}' in readme_targets, name
+
 old_web = 'Custom-Instructions-' + 'ChatGPT-Web'
 for path, text in (
     ('SKILL.md', skill),
     ('Custom-Instructions-Gemini-Web', web),
     ('README.md', readme),
-    ('docs/prompt-audit.md', audit),
+    *docs.items(),
     ('tests/verify.py', Path(__file__).read_text(encoding='utf-8')),
     *((f'references/{name}', references[name]) for name in reference_names),
 ):
     assert old_web not in text, path
-with Image.open(root / 'assets/icon.webp') as icon:
+
+icon_path = root / 'assets/icon.webp'
+icon_bytes = icon_path.read_bytes()
+assert hashlib.sha256(icon_bytes).hexdigest() == (
+    'a84c3d57c87944023f233640ca4141d9a58208586fac2e8f4ba4216edcb3d58e'
+)
+plugin_icon = root / 'plugins/no-overconfident/assets/icon.webp'
+assert plugin_icon.read_bytes() == icon_bytes
+with Image.open(icon_path) as icon:
     assert icon.format == 'WEBP' and icon.size == (1254, 1254)
     assert icon.mode == 'RGBA' and icon.getchannel('A').getextrema() == (0, 255)
-cases = re.findall(r'^\| E(\d+) \|', (root / 'tests/cases.md').read_text(), re.M)
+
+cases_text = (root / 'tests/cases.md').read_text(encoding='utf-8')
+cases = re.findall(r'^\| E(\d+) \|', cases_text, re.M)
 assert cases == [f'{i:02}' for i in range(1, 32)]
+assert hashlib.sha256(cases_text.encode('utf-8')).hexdigest() == (
+    '08b95ac39d515da91235c88557dd613882f44071815d7bd75597e7b67b9c9a99'
+)
 print('PASS: YAML, size, independence, stale name, links, references, icon, contamination, 31 unique case specifications')
 print(f'Skill: {skill_bytes} bytes; Web: {len(web)} characters; References: {len(reference_names)}; Cases: {len(cases)}')
 
-# A-J diagnostic and packaged copy parity.
-import json
+# Bilingual A-J diagnostics and the moved review procedure.
 assert re.findall(r'^### ([A-J])\. ', skill, re.M) == list('ABCDEFGHIJ')
 for key in 'ABCDEFGHIJ':
     part = skill.split(f'### {key}. ', 1)[1].split('### ', 1)[0]
     assert '**EN:**' in part and '**ZH:**' in part
-assert 'references/overconfidence-patterns.md' in skill
-manifest = json.loads((root / 'plugins/no-overconfident/.codex-plugin/plugin.json').read_text())
-assert manifest['interface']['developerName'] == 'Otakugard'
-json.loads((root / '.agents/plugins/marketplace.json').read_text())
-for name in ['SKILL.md'] + [f'references/{n}' for n in reference_names + ['overconfidence-patterns.md']]:
+assert '## Review procedure' in references['ground-claims.md']
+assert 'True test success and explicitly authorized actions remain valid' in references['ground-claims.md']
+
+# SKILL heading order.
+assert re.findall(r'^## (.+)$', skill, re.M) == [
+    'Scope and reference use',
+    'Intent and semantic fidelity',
+    'Evidence and meaning',
+    'Clear communication',
+    'Common patterns (EN / ZH)',
+    'Execution and completion',
+    'Final check',
+]
+assert skill.index('## Common patterns (EN / ZH)') < skill.index('### Rewrite anchors')
+assert skill.index('### Rewrite anchors') < skill.index('## Execution and completion')
+
+# README chapter order and bilingual symmetry.
+assert re.findall(r'^## (.+)$', readme, re.M) == ['English', '简体中文', 'References', 'License']
+after_license = readme.split('## License', 1)[1]
+assert not re.search(r'^#{1,6} ', after_license, re.M)
+english_part = readme.split('## English', 1)[1].split('## 简体中文', 1)[0]
+chinese_part = readme.split('## 简体中文', 1)[1].split('## References', 1)[0]
+references_part = readme.split('## References', 1)[1].split('## License', 1)[0]
+categories = [
+    'Academic research',
+    'Historical methods and background',
+    'Engineering and official references',
+    'Community reports',
+]
+assert re.findall(r'^### (.+)$', english_part, re.M) == [
+    'Use',
+    'Install in Codex / ChatGPT desktop',
+    'Plugin maintenance',
+]
+assert re.findall(r'^### (.+)$', chinese_part, re.M) == [
+    '使用方式',
+    '在 Codex / ChatGPT 桌面应用中安装',
+    '插件维护',
+]
+assert re.findall(r'^### (.+)$', references_part, re.M) == categories
+
+# Required docs exist and the dated semantic audit path is gone.
+required_docs = [
+    'bibliography.md',
+    'research-findings.md',
+    'experimental-design.md',
+    'semantic-audit.md',
+    'local-verification.md',
+    'prompt-audit.md',
+]
+for name in required_docs:
+    assert (root / 'docs' / name).is_file(), name
+assert not (root / 'docs/semantic-audit-2026-12-19.md').exists()
+assert '## Source integrity and access status' in docs['docs/bibliography.md']
+assert 'NOT RUN' in docs['docs/research-findings.md']
+assert 'NOT RUN' in docs['docs/experimental-design.md']
+assert 'NOT RUN' in docs['docs/local-verification.md']
+
+
+def reference_entries(text):
+    result = {}
+    current = None
+    for line in text.splitlines():
+        heading = re.match(r'^#{2,3} (.+)$', line)
+        if heading:
+            title = heading.group(1)
+            current = title if title in categories else None
+        elif current and line.startswith('- '):
+            result.setdefault(current, []).append(line)
+    return result
+
+
+readme_refs = reference_entries(readme)
+bibliography_refs = reference_entries(docs['docs/bibliography.md'])
+assert list(readme_refs) == categories
+assert readme_refs == bibliography_refs
+assert [len(readme_refs[name]) for name in categories] == [17, 3, 20, 16]
+
+# Documentation consistency: vendor rate caveats, APA 7 citations, reference
+# order, approximate-date markers, and excluded-source treatment.
+for path, text in docs.items():
+    for number, line in enumerate(text.splitlines(), 1):
+        if re.search(r'(?<![\d.])(?:14\.4|11\.4|8\.5)%', line):
+            assert 'answers more questions rather than abstaining' in line, (path, number)
+            assert 'lower overall coverage and composite scores than Carbon' in line, (path, number)
+            assert 'not a like-for-like calibration ranking' in line, (path, number)
+    assert not re.search(r'\([A-Z][A-Za-z-]*, [A-Z]\.', text), path
+    assert not re.search(r'[A-Z][a-z-]+, [A-Z]\. et al\.', text), path
+
+for label, text in (
+    ('README.md', readme),
+    ('docs/bibliography.md', docs['docs/bibliography.md']),
+):
+    assert text.index('(2026a). *AgentAbstain:') < text.index('(2026b). AgentHallu:'), label
+
+research = docs['docs/research-findings.md']
+assert '(X. Liu et al., 2026a)' in research
+assert '(X. Liu et al., 2026b)' in research
+for citation in (
+    'J. Zhang et al., 2026',
+    'W. Zhang et al., 2025',
+    'H. Zhang et al., 2026',
+    'K. Liu et al., 2026',
+):
+    assert citation in research, citation
+assert 'X. Liu et al. (2026a), AgentAbstain' in docs['docs/bibliography.md']
+assert 'X. Liu et al. (2026b), AgentHallu' in docs['docs/bibliography.md']
+assert 'anonymous TMLR submission reported' not in research
+
+community_lines = readme_refs['Community reports']
+community_keys = [line[2:].split('. ', 1)[0].casefold() for line in community_lines]
+assert community_keys == sorted(community_keys), community_keys
+assert community_keys.index('johnxu20151211') < community_keys.index('jtjing')
+assert community_keys.index('showunow') < community_keys.index('shv_j')
+assert sum('†' in line for line in community_lines) == 4
+assert sum('NodeSeek.' in line for line in community_lines) == 5
+assert 'four of the five NodeSeek entries' in docs['docs/bibliography.md']
+
+for path in ('docs/research-findings.md', 'docs/experimental-design.md', 'docs/bibliography.md'):
+    assert '5 of 11' not in docs[path], path
+    assert '-0.16' not in docs[path], path
+assert 'never as evidence or a citation' in docs['docs/bibliography.md']
+assert 'excluded reproduction study' not in docs['docs/experimental-design.md']
+print('PASS: documentation caveats, APA 7 citations, reference order, date markers, and exclusion consistency')
+
+# Manifest, marketplace, plugin license, and packaged skill parity.
+plugin_root = root / 'plugins/no-overconfident'
+manifest_path = plugin_root / '.codex-plugin/plugin.json'
+manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+assert manifest['name'] == 'no-overconfident'
+assert manifest['version'] == '1.6.0'
+assert manifest['license'] == 'Unlicense'
+assert manifest['skills'] == './skills/'
+interface = manifest['interface']
+assert interface['developerName'] == 'Otakugard'
+assert 0 < len(interface['shortDescription']) <= 30
+assert 0 < len(interface['longDescription']) <= 4000
+default_prompts = interface['defaultPrompt']
+assert isinstance(default_prompts, list) and len(default_prompts) == 3
+assert all(isinstance(prompt, str) and 0 < len(prompt) <= 128 for prompt in default_prompts)
+assert len(set(default_prompts)) == 3
+for key in ('composerIcon', 'logo'):
+    assert (plugin_root / interface[key]).read_bytes() == icon_bytes
+assert (plugin_root / manifest['skills'] / 'no-overconfident' / 'SKILL.md').is_file()
+assert (plugin_root / 'LICENSE').read_bytes() == (root / 'LICENSE').read_bytes()
+
+marketplace = json.loads((root / '.agents/plugins/marketplace.json').read_text(encoding='utf-8'))
+assert marketplace['name'] == 'opencode-no-overconfident'
+assert marketplace['interface']['displayName'] == 'No Overconfident'
+assert len(marketplace['plugins']) == 1
+plugin_entry = marketplace['plugins'][0]
+assert plugin_entry['name'] == 'no-overconfident'
+assert plugin_entry['source'] == {'source': 'local', 'path': './plugins/no-overconfident'}
+assert plugin_entry['policy'] == {'installation': 'AVAILABLE', 'authentication': 'ON_INSTALL'}
+assert plugin_entry['category'] == 'Productivity'
+assert (root / plugin_entry['source']['path'] / '.codex-plugin/plugin.json').is_file()
+
+packaged_roots = [
+    root / '.agents/skills/no-overconfident',
+    root / 'plugins/no-overconfident/skills/no-overconfident',
+]
+for name in ['SKILL.md'] + [f'references/{n}' for n in reference_names]:
     baseline = (root / name).read_bytes()
-    assert (root / '.agents/skills/no-overconfident' / name).read_bytes() == baseline
-    assert (root / 'plugins/no-overconfident/skills/no-overconfident' / name).read_bytes() == baseline
+    for packaged_root in packaged_roots:
+        assert (packaged_root / name).read_bytes() == baseline, (packaged_root, name)
+for packaged_root in packaged_roots:
+    assert (packaged_root / 'SKILL.md').is_file()
+    assert sorted(p.name for p in (packaged_root / 'references').iterdir()) == sorted(reference_names)
 print('PASS: bilingual A-J and packaged skill parity')
+print('PASS: README chapters, docs links, reference parity, manifest v1.6.0, marketplace, license and icon parity')

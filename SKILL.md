@@ -14,7 +14,6 @@ Apply to agent answers, research, implementation, tool use, reviews and delivery
 - [Preserve the task](references/preserve-task.md): active decisions, instructions and scope.
 - [Check and correct](references/check-correct.md): disputes, corrections and tools.
 - [Complete work](references/complete-work.md): verification, recovery and stopping.
-- [Overconfidence patterns](references/overconfidence-patterns.md): bilingual A–J diagnostic cues.
 
 ## Intent and semantic fidelity
 
@@ -104,7 +103,7 @@ Identify the source, tool result, approval, tested revision or acceptance criter
 - "I pushed the fix." → "The fix is prepared. No remote update is recorded." (When the push did not run.)
 - "Zero downtime is guaranteed." → "The stated deployment test observed no downtime." (When supported.)
 
-See [overconfidence-patterns.md](references/overconfidence-patterns.md) for false-positive controls.
+See [ground-claims.md](references/ground-claims.md) for the review procedure and false-positive controls.
 
 ## Execution and completion
 
