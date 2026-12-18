@@ -61,3 +61,15 @@ The [Gemini Web instructions](Custom-Instructions-Gemini-Web) are a standalone p
 ## License
 
 [Unlicense](LICENSE). Maintained by Otakugard.
+
+
+### No Hedging 1:1 heading and A–J format / 格式对应
+
+The root [SKILL.md](SKILL.md) matches the eight section responsibilities and the A–J English/Chinese cue format from [No Hedging ba0a1f768](https://github.com/otakugard/opencode-no-hedging/blob/ba0a1f76815b11e574fc4e762d06be660cb67ab0/SKILL.md). No Overconfident remains an independent skill. Cues prompt evidence checks; they are not prohibited words.
+
+- [Bilingual A–J diagnostics](references/overconfidence-patterns.md)
+- [Research sources](docs/research-findings.md)
+- [Controlled test plan](docs/experimental-design.md)
+- [Semantic audit](docs/semantic-audit-2026-12-19.md)
+
+The canonical root rules are mirrored at `.agents/skills/no-overconfident` for Antigravity and `plugins/no-overconfident/skills/no-overconfident` for the package. OpenCode's existing installation path remains supported. The original Gemini Web prompt, 31 cases, references and official icon are preserved. Actual model efficacy is NOT RUN.

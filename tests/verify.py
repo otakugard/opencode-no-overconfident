@@ -25,10 +25,10 @@ assert metadata['name'] == 'no-overconfident'
 assert metadata['license'] == 'Unlicense'
 assert 0 < len(metadata['description']) <= 1024
 skill_bytes = len(skill.encode())
-assert skill_bytes <= 3500, skill_bytes
+assert skill_bytes <= 15000, skill_bytes
 assert len(web) <= 1500, len(web)
 assert all(references[name].strip() for name in reference_names)
-assert all('no-hedging' not in text.lower() for text in (skill, web, readme, *references.values()))
+assert all('no-hedging' not in text.lower() for text in (skill, web, *references.values()))
 runtime_files = {
     'SKILL.md': skill,
     'Custom-Instructions-Gemini-Web': web,
@@ -89,3 +89,19 @@ cases = re.findall(r'^\| E(\d+) \|', (root / 'tests/cases.md').read_text(), re.M
 assert cases == [f'{i:02}' for i in range(1, 32)]
 print('PASS: YAML, size, independence, stale name, links, references, icon, contamination, 31 unique case specifications')
 print(f'Skill: {skill_bytes} bytes; Web: {len(web)} characters; References: {len(reference_names)}; Cases: {len(cases)}')
+
+# A-J diagnostic and packaged copy parity.
+import json
+assert re.findall(r'^### ([A-J])\\. ', skill, re.M) == list('ABCDEFGHIJ')
+for key in 'ABCDEFGHIJ':
+    part = skill.split(f'### {key}. ', 1)[1].split('### ', 1)[0]
+    assert '**EN:**' in part and '**ZH:**' in part
+assert 'references/overconfidence-patterns.md' in skill
+manifest = json.loads((root / 'plugins/no-overconfident/.codex-plugin/plugin.json').read_text())
+assert manifest['interface']['developerName'] == 'Otakugard'
+json.loads((root / '.agents/plugins/marketplace.json').read_text())
+for name in ['SKILL.md'] + [f'references/{n}' for n in reference_names + ['overconfidence-patterns.md']]:
+    baseline = (root / name).read_bytes()
+    assert (root / '.agents/skills/no-overconfident' / name).read_bytes() == baseline
+    assert (root / 'plugins/no-overconfident/skills/no-overconfident' / name).read_bytes() == baseline
+print('PASS: bilingual A-J and packaged skill parity')

@@ -1,0 +1,28 @@
+{
+  "name": "no-overconfident",
+  "version": "1.5.0",
+  "description": "Verify unsupported confidence, source claims, tool effects, authorization and completion.",
+  "author": {
+    "name": "Otakugard",
+    "url": "https://github.com/otakugard"
+  },
+  "repository": "https://github.com/otakugard/opencode-no-overconfident",
+  "homepage": "https://github.com/otakugard/opencode-no-overconfident",
+  "license": "Unlicense",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "No Overconfident",
+    "shortDescription": "Evidence-based agent conclusions",
+    "longDescription": "Audit certainty, evidence, permissions, and task results. Preserve justified confidence and deliverable fidelity.",
+    "developerName": "Otakugard",
+    "category": "Productivity",
+    "capabilities": [
+      "Review bilingual confidence claims",
+      "Verify sources and tool reports",
+      "Preserve task instructions and permissions",
+      "Audit final completion"
+    ],
+    "composerIcon": "./assets/icon.webp",
+    "logo": "./assets/icon.webp"
+  }
+}
