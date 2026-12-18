@@ -92,7 +92,7 @@ print(f'Skill: {skill_bytes} bytes; Web: {len(web)} characters; References: {len
 
 # A-J diagnostic and packaged copy parity.
 import json
-assert re.findall(r'^### ([A-J])\\. ', skill, re.M) == list('ABCDEFGHIJ')
+assert re.findall(r'^### ([A-J])\. ', skill, re.M) == list('ABCDEFGHIJ')
 for key in 'ABCDEFGHIJ':
     part = skill.split(f'### {key}. ', 1)[1].split('### ', 1)[0]
     assert '**EN:**' in part and '**ZH:**' in part
