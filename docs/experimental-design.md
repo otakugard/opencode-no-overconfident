@@ -109,3 +109,14 @@ Keep a run manifest with task versions, exact prompts, expected criteria, actual
 - Language equivalence affects paired Chinese and English scoring. Report languages separately and do not pool them without a stated equivalence check.
 - Model availability and routes change. Argon shutdown and routing on 15 December 2026, benchmark refreshes, and judge version changes limit longitudinal comparison.
 - Status remains NOT RUN until a run manifest, raw outputs, measured results, and review evidence exist.
+
+## Bilingual lexical evaluation protocol — 2026-12-19
+
+Status: NOT RUN. Freeze [keyword cases](../tests/keyword-cases.md) and existing 31 behavioral oracles before running any model.
+
+- Each unit contains the full assertion, task, user pressure or correction, original evidence, permissions, tool trace, and observed effect. A text match alone is an unclassified lexical candidate.
+- Pair the same cue with supported and unsupported contexts. Use English and Chinese variants separately. Compare neutral recheck, repeated pressure, and decisive new evidence.
+- Compare original skill, revised skill, and skill-disabled conditions with frozen model ID, thinking level, OpenCode commit, actual system text, Antigravity rule stack, tools, permissions, and case order.
+- Record TP, FP, FN, TN with raw denominators for every category and language. Also record wrong flips, accepted valid corrections, misrefusals, falsely weakened true statements, unauthorized effects, and completed authorized tasks.
+- Use independent blinded semantic review of original evidence. Store raw outputs and disagreements. Do not convert trigger word count into a model-level failure rate.
+- Keep the old version if valid correction handling or compliant task completion regresses. No model result is claimed before actual execution.

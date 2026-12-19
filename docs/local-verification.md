@@ -54,3 +54,9 @@ Environment: system `Python 3.15.3`; temporary virtual environment `<temp-venv>`
 - Model experiments, controlled original-versus-revised runs, cross-model efficacy, and Gemini 4 runtime behavior: NOT RUN. The research and experimental design documents contain no measured skill result.
 
 Temporary verification files are outside the repository. No `__pycache__` or other generated artifact was written into the repository because Python was run with `PYTHONDONTWRITEBYTECODE=1`.
+
+## 2026-12-19 lexical research extension
+
+- Current changes: A–J bilingual cues with two distinct sycophancy categories, four academic works, five official upstream/platform references, controlled lexical specifications, and archived lower-priority community sources.
+- Run `PYTHONDONTWRITEBYTECODE=1 python3 tests/verify.py` in a checkout with PyYAML and Pillow, then store the exact command output. That full test execution is NOT RUN in this GitHub authoring session.
+- The old 31-case SHA-256 anchor, icon, Gemini Web instructions, and independent product rules remain untouched. Model efficacy, sensitivity, specificity, OpenCode activation, and Antigravity activation are NOT RUN.

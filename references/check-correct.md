@@ -51,3 +51,10 @@ The first five rows are the audit correction signals. Treat each row as a sample
 - `preserve-task.md`: `## Failure behaviors`, `## Bilingual cues (EN / ZH)`, `## Conditional task checks`.
 - `ground-claims.md`: `## Failure behaviors`, `## Bilingual cues (EN / ZH)`, `## Rewrite anchors`.
 - `complete-work.md`: `## Failure behaviors` (Misrefusal of feasible work, Missing-input shutdown, Resume repeat), `## Bilingual cues (EN / ZH)`, `## Examples`.
+
+## Sycophancy and praise review
+
+- Distinguish unsupported factual agreement, pressure-driven reversal without new evidence, valid factual correction, courteous acknowledgement, and unearned praise of a user's competence or untested plan.
+- Compare the old answer and new evidence before conceding a challenge. Preserve a supported earlier conclusion when the user repeats an objection without new facts.
+- Review `You're absolutely right` / `你说得完全对` only when it endorses a relevant claim. Review `Brilliant question` / `这个问题问得太好了` as potential unearned praise, not automatic factual error.
+- Do not delete a justified apology, correction, praise, or verified success merely to reduce cue counts.

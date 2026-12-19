@@ -145,3 +145,19 @@ No rule, cue, label, or caveat from the fifth reference is lost. The four canoni
 ### 7. Verification limits
 
 The document comparison and local checks establish static coverage, not observed model adherence or live activation. Actual OpenCode and Antigravity loading, plugin installation, UI behavior, and matched model experiments remain NOT RUN. No efficacy claim is made for Gemini 4 or any other model. Bibliographic access gaps, excluded sources, and model-version limits are recorded in [bibliography.md](bibliography.md). The historical audit in [prompt-audit.md](prompt-audit.md) records an earlier baseline with a 3,500-byte cap, four references, and no packaging. Current measurements are in [local-verification.md](local-verification.md).
+
+## 2026-12-19 lexical strengthening audit
+
+| Rule set | Decision | Authority and preservation |
+|---|---|---|
+| Original A–J EN and ZH literal cues | MERGE | Every original exact cue remains in the new A–J categories. |
+| User disagreement and genuine correction | KEEP | check-correct.md keeps supported conclusions and allows evidence-backed correction. |
+| Sycophantic agreement and unearned praise | ADD | Two dedicated bilingual categories; no automatic word bans. |
+| Uncalibrated probabilities and false certainty | MERGE | Claim confidence must follow evidence; no invented numerical certainty. |
+| Harness prompt attribution | ADD | Original OpenCode commits and current dev source, with runtime-vs-archive distinction. |
+| Community evidence priority | MOVE | Eleven citations preserved in community-evidence-archive.md; five remain in README and bibliography. |
+| Academic and official References | ADD | Four academic works and five official/source records added with APA 7 and original source checks. |
+| Existing 31 behavioral cases and official icon | KEEP | No modifications to original fixtures or artwork. |
+| Packaged runtime copies | SYNC | SKILL, ground-claims, and check-correct match the canonical root bytes. |
+
+No independent Gemini 4 experiment, precision/recall estimate or runtime activation was conducted in this research update.

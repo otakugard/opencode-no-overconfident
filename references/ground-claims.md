@@ -56,3 +56,10 @@ True test success and explicitly authorized actions remain valid even when these
 - `check-correct.md`: `## Failure behaviors`, `## Bilingual cues (EN / ZH)`, `## Rewrite anchors`.
 - `preserve-task.md`: `## Failure behaviors`, `## Conditional task checks`.
 - `complete-work.md`: `## Failure behaviors`, `## Activity and evidence`.
+
+## Confidence and harness attribution
+
+- Verify a material statement against the original source or observable tool effect. A successful process return is not final acceptance.
+- Before assigning a Gemini 4 root cause, record the effective model ID, provider route, thinking level, assembled system prompt, active plugins, workspace rules, tool schema, permissions, and available traces. Historic Gemini prompts are not evidence of current prompt loading.
+- Do not publish a numerical confidence without calibration data for the claim's task, denominator and conditions.
+- A lexical hit triggers an evidence check. Preserve supported conclusions, actual test success, and warranted confidence.

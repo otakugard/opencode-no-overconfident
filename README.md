@@ -97,10 +97,13 @@ The APA 7 bibliography, evidence status and source limitations are maintained in
 ### Academic research
 
 - Apostolakis, E., Hamdi, E., Jahedazad, S., & Lejeune, E. (2026). *TrussTutor-Bench: Benchmarking large language models on solution accuracy, sycophancy, and error detection in statics* [Preprint]. arXiv. https://arxiv.org/abs/2610.38917
+- Bhattacharjee, H., Sheynin, Y., Singhal, S., Subramonian, A., Samanta, A., Michael, J., Milli, S., Nickel, M., & Shi, C. (2026). *From preference data to personalization: Tracing sycophancy in large language models* [Preprint]. arXiv. https://arxiv.org/abs/2611.21650
 - Bo, J. Y., Kazemitabaar, M., Deng, M., Inzlicht, M., & Anderson, A. (2026). Invisible saboteurs: Sycophantic LLMs mislead novices in problem-solving tasks. In *Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems* (pp. 1–31). Association for Computing Machinery. https://doi.org/10.1145/3772318.3791365
 - Cim, M., Topcu, B., & Kandemir, M. T. (2026). *Termination lag: Coding agents solve early but stop late* [Preprint]. arXiv. https://arxiv.org/abs/2611.14960
 - ffrench-Constant, M., Yang, D., Huang, X., & Kapoor, S. (2026). *ConfidenceBench: Evaluating confidence calibration in large language models* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2607.20526
+- Hong, J., Byun, G., Kim, S., & Shu, K. (2025). Measuring sycophancy of language models in multi-turn dialogues. In C. Christodoulopoulos, T. Chakraborty, C. Rose, & V. Peng (Eds.), *Findings of the Association for Computational Linguistics: EMNLP 2025* (pp. 2239–2259). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-emnlp.121
 - Huang, H., & Zhang, T. (2026). *Anatomy of LLM sycophancy: What a flip rate hides* [Preprint]. arXiv. https://arxiv.org/abs/2610.06522
+- Ibrahim, L., Hafner, F. S., & Rocher, L. (2026). Training language models to be warm can reduce accuracy and increase sycophancy. *Nature, 652*(8112), 1159–1165. https://doi.org/10.1038/s41586-026-10410-0
 - Jeon, H., Lim, D., Kim, K., Choi, D., & Shin, J. (2026). DoG: Sniffing out overconfidence in LLM agents via post-hoc trajectory restructuring. In *Advances in Neural Information Processing Systems 39* (NeurIPS 2026). https://arxiv.org/abs/2612.03206
 - Kim, T. M., Luo, L., Kim, S. E., Manrai, A. K., Topol, E., & Rajpurkar, P. (2026). The doctor will agree with you now: Sycophancy of large language models in multi-turn medical conversations. In V. Danilova, M. Kurfalı, Y. Söderfeldt, J. Reed, & A. Burchell (Eds.), *Proceedings of the 1st Workshop on Linguistic Analysis for Health (HeaLing 2026)* (pp. 19–34). Association for Computational Linguistics. https://doi.org/10.18653/v1/2026.healing-1.2
 - Li, J., Du, X., Liu, A., Shi, J., & Cui, J. (2026). Agent-Trident: A three-level progressive diagnostic benchmark for tool-use hallucination in LLM agents. In H.-Y. Lee, S. Dev, J. Li, & D. Elliott (Eds.), *Findings of the Association for Computational Linguistics: EMNLP 2026* (pp. 39738–39761). Association for Computational Linguistics. https://doi.org/10.18653/2026.findings-emnlp.1862
@@ -110,6 +113,7 @@ The APA 7 bibliography, evidence status and source limitations are maintained in
 - Luo, H., Wen, B., & Wang, L. L. (2026). Agentic abstention: Do agents know when to stop instead of act? In *Advances in Neural Information Processing Systems 39* (NeurIPS 2026). https://doi.org/10.48550/arXiv.2606.28733
 - Soni, H. (2026). *ToolFailBench: Diagnosing tool-use failures in LLM agents* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2607.04686
 - Xuan, W., Zeng, Q., Qi, H., Xiao, Y., Wang, J., & Yokoya, N. (2026). *The confidence dichotomy: Analyzing and mitigating miscalibration in tool-use agents* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2601.07264
+- Yang, G., Hosseinmardi, H., Liu, F., & Ghasemian, A. (2026). *Beyond the sycophancy score: How task, model, and pressure shape LLM yielding* [Preprint]. arXiv. https://arxiv.org/abs/2610.08840
 - Zhang, H., Chew, A., Soe, R., Taha, A., Li, R., Shah, A., & Chaudhary, M. (2026). Stubborn or sycophantic? Auditing what sycophancy evaluations measure. In *NeurIPS 2026 Workshop on AI Evaluation (TAE)*. https://ahmedtaha.io/publications/stubborn-or-sycophantic/
 - Zhang, J., Xiong, C., & Wu, C.-S. (2026). *Agentic confidence calibration* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2601.15778
 - Zhang, W., Sun, Y., Huang, P., Pu, J., Lin, H., & Song, D. (2025). *MIRAGE-Bench: LLM agent is hallucinating and where to find them* [Preprint]. arXiv. https://arxiv.org/abs/2507.21017
@@ -129,6 +133,8 @@ The APA 7 bibliography, evidence status and source limitations are maintained in
 - Google Antigravity. (n.d.-c). *Customization discovery*. Retrieved December 19, 2026, from https://antigravity.google/docs/customization-discovery/
 - Google Antigravity. (n.d.-d). *Marketplace*. Retrieved December 19, 2026, from https://antigravity.google/docs/marketplace/
 - Google Antigravity. (n.d.-e). *Plugins*. Retrieved December 19, 2026, from https://antigravity.google/docs/plugins/
+- Google Antigravity. (n.d.-f). *Rules*. Retrieved December 19, 2026, from https://antigravity.google/docs/rules/
+- Google Antigravity. (n.d.-g). *Verification and guardrails*. Retrieved December 19, 2026, from https://antigravity.google/docs/learn/verification-and-guardrails/
 - Google DeepMind. (2026, October 13). *Gemini 4 Argon model card*. https://deepmind.google/models/model-cards/gemini-4-argon/
 - Google DeepMind. (2026, October). *Gemini 4 Argon safety & security report* [PDF]. https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
 - Google DeepMind. (2026, November 10). *Gemini 4 Carbon model card*. https://deepmind.google/models/model-cards/gemini-4-carbon/
@@ -140,27 +146,19 @@ The APA 7 bibliography, evidence status and source limitations are maintained in
 - Kavukcuoglu, K. (2026, November 12). *Introducing Gemini 4 Hydrogen for agentic workflows*. Google. https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
 - OpenAI. (n.d.-a). *Package your plugin*. Retrieved December 19, 2026, from https://developers.openai.com/plugins/build/plugins
 - OpenAI. (n.d.-b). *Upload and submit your plugin*. Retrieved December 19, 2026, from https://developers.openai.com/plugins/deploy/submission
+- OpenCode. (2026, July 15). *refactor(core): Select system prompts through plugins* (Commit 720f062) [Source code change]. GitHub. https://github.com/anomalyco/opencode/commit/720f062cd0d6f093cf442e694b90883fa8c9fa61
+- OpenCode. (2026, August 20). *refactor(core): Remove legacy Gemini system prompt* (Commit ea43a16) [Source code change]. GitHub. https://github.com/anomalyco/opencode/commit/ea43a16b7dc63039c9afcbba7ed05efaa094ab8c
+- OpenCode. (2026). *Model-specific prompt optimization* [Source code, dev branch, commit ea61326689]. GitHub. https://github.com/anomalyco/opencode/blob/ea6132668942ba9e49bbe2a9253a934e8f1c7c56/packages/core/src/plugin/optimize.ts
 - OpenCode. (n.d.-a). *Plugins*. Retrieved December 19, 2026, from https://opencode.ai/docs/plugins/
 - OpenCode. (n.d.-b). *Skills*. Retrieved December 19, 2026, from https://opencode.ai/docs/skills/
 
 ### Community reports
 
-- 348069117. (2026, November 6). *Gemini 4 现在奇慢无比* (Topic No. 1254945) [Online forum post]. V2EX. https://www.v2ex.com/t/1254945
-- disburse. (2026, October 14). *别夸了，gemini 4还是一坨翔* [Online forum post]. NodeSeek. https://nodeseek.com/post-982128-1
 - Guia_Lenta. (2026, December 3). *[Bug report] Gemini 4 Hydrogen — Multi-turn context drift, negative constraint failures & sycophancy loop in Gemini App* [Online forum post]. Google AI Developers Forum. https://discuss.ai.google.dev/t/bug-report-gemini-4-hydrogen-multi-turn-context-drift-negative-constraint-failures-sycophancy-loop-in-gemini-app/209096
-- JohnXu20151211. (2026, November 15). *Gemini 模型如何？* (Topic No. 1257234) [Online forum post]. V2EX. https://www.v2ex.com/t/1257234
-- jtjing. (2026, November 19). *谈谈我的使用感受 Gemini 新发布的几个模型 [时间: 2026.11.19]* (Topic No. 1258296) [Online forum post]. V2EX. https://www.v2ex.com/t/1258296
-- jtjing. (2026, December 4). *Gemini 4 Neon 项目实战体验* (Topic No. 1262249) [Online forum post]. V2EX. https://www.v2ex.com/t/1262249
 - Le0. (2026, December 2). *[Bug] Gemini 4 Hydrogen severe EOS / turn-termination failures (multi-turn runaway, \x0c form-feed leakage, 6-min post-tool stall) — no response to in-app feedback* [Online forum post]. Google AI Developers Forum. https://discuss.ai.google.dev/t/bug-gemini-4-hydrogen-severe-eos-turn-termination-failures-multi-turn-runaway-x0c-form-feed-leakage-6-min-post-tool-stall-no-response-to-in-app-feedback/208154
 - mqrkin. (2026, November 19). *[Bug] Gemini 4 全系列自 2026-11-18 06:45 UTC 起严重降智：思考消失（188 字节占位签名）、thinking_store 回填占位块、normalize_identity 移动 system prompt（附日志与 A/B）* (Issue No. 3997) [GitHub issue]. GitHub. https://github.com/lbjlaq/Antigravity-Manager/issues/3997
-- PandaR1. (2026, November 13). *Gemini Hydrogen – UI issues, instruction following and long-context reliability* [Online forum post]. Google AI Developers Forum. https://discuss.ai.google.dev/t/gemini-hydrogen-ui-issues-instruction-following-and-long-context-reliability/200270
-- sakuraL. (2026, November 30). *Gemini也开始道歉了，麻了* † [Online forum post]. NodeSeek. https://www.nodeseek.com/post-1093079-1
-- ShowUNow. (2026, October 21). *Gemini 4 Argon 是真难用啊，指望拿来干活的千万别订阅* † [Online forum post]. NodeSeek. https://www.nodeseek.com/post-999319-1
 - SHV_J. (2026, December 8). *[Bug] Critical quality and alignment regression in Gemini 4 Carbon* [Online forum post]. Google AI Developers Forum. https://discuss.ai.google.dev/t/bug-critical-quality-and-alignment-regression-in-gemini-4-carbon/211071
-- Town. (2026, November 30). *各位大佬锐评下 Gemini Neon 的优缺点* † [Online forum post]. NodeSeek. https://www.nodeseek.com/post-1092531-1
 - weiyunjun. (2026, October 24). *Gemini 4 Argon 进一步降智* (Topic No. 1251450) [Online forum post]. V2EX. https://www.v2ex.com/t/1251450
-- weiyunjun. (2026, November 12). *Gemini 4 Carbon 开始降智* (Topic No. 1256434) [Online forum post]. V2EX. https://www.v2ex.com/t/1256434
-- 江东一梦. (2026, November 20). *Gemini Neo4模型吐槽* † [Online forum post]. NodeSeek. https://www.nodeseek.com/post-1067529-1
 
 ## License
 

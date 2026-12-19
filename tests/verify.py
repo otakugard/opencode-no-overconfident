@@ -190,6 +190,7 @@ required_docs = [
     'semantic-audit.md',
     'local-verification.md',
     'prompt-audit.md',
+    'community-evidence-archive.md',
 ]
 for name in required_docs:
     assert (root / 'docs' / name).is_file(), name
@@ -217,7 +218,7 @@ readme_refs = reference_entries(readme)
 bibliography_refs = reference_entries(docs['docs/bibliography.md'])
 assert list(readme_refs) == categories
 assert readme_refs == bibliography_refs
-assert [len(readme_refs[name]) for name in categories] == [17, 3, 20, 16]
+assert [len(readme_refs[name]) for name in categories] == [21, 3, 25, 5]
 
 # Documentation consistency: vendor rate caveats, APA 7 citations, reference
 # order, approximate-date markers, and excluded-source treatment.
@@ -253,10 +254,10 @@ assert 'anonymous TMLR submission reported' not in research
 community_lines = readme_refs['Community reports']
 community_keys = [line[2:].split('. ', 1)[0].casefold() for line in community_lines]
 assert community_keys == sorted(community_keys), community_keys
-assert community_keys.index('johnxu20151211') < community_keys.index('jtjing')
-assert community_keys.index('showunow') < community_keys.index('shv_j')
-assert sum('†' in line for line in community_lines) == 4
-assert sum('NodeSeek.' in line for line in community_lines) == 5
+assert community_keys == ['guia_lenta', 'le0', 'mqrkin', 'shv_j', 'weiyunjun']
+assert 'community-evidence-archive.md' in docs['docs/bibliography.md']
+assert sum('†' in line for line in community_lines) == 0
+assert sum('NodeSeek.' in line for line in community_lines) == 0
 assert 'four of the five NodeSeek entries' in docs['docs/bibliography.md']
 
 for path in ('docs/research-findings.md', 'docs/experimental-design.md', 'docs/bibliography.md'):
@@ -271,7 +272,7 @@ plugin_root = root / 'plugins/no-overconfident'
 manifest_path = plugin_root / '.codex-plugin/plugin.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 assert manifest['name'] == 'no-overconfident'
-assert manifest['version'] == '1.6.0'
+assert manifest['version'] == '1.6.1'
 assert manifest['license'] == 'Unlicense'
 assert manifest['skills'] == './skills/'
 interface = manifest['interface']
@@ -311,3 +312,16 @@ for packaged_root in packaged_roots:
     assert sorted(p.name for p in (packaged_root / 'references').iterdir()) == sorted(reference_names)
 print('PASS: bilingual A-J and packaged skill parity')
 print('PASS: README chapters, docs links, reference parity, manifest v1.6.0, marketplace, license and icon parity')
+
+# Candidate keywords and research provenance (no measured model success is implied).
+blocks = re.findall(r'^### ([A-J])\\. ([^\\n]+)\\n- \\*\\*EN:\\*\\* ([^\\n]+)\\n- \\*\\*ZH:\\*\\* ([^\\n]+)', skill, re.M)
+assert [x[0] for x in blocks] == list('ABCDEFGHIJ')
+assert all(len(x[2].split(' | ')) >= 7 and len(x[3].split(' | ')) >= 7 for x in blocks)
+assert 'Sycophancy and praise review' in references['check-correct.md']
+assert 'Confidence and harness attribution' in references['ground-claims.md']
+fixture = (root / 'tests/keyword-cases.md').read_text(encoding='utf-8')
+assert 'Status: NOT RUN' in fixture
+for code in 'ABCDEFGHIJ':
+    assert fixture.count('| ' + code + ' |') == 1
+assert 'ea43a16b7dc63039c9afcbba7ed05efaa094ab8c' in docs['docs/research-findings.md']
+print('PASS: enhanced A-J bilingual coverage and research provenance')

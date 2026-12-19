@@ -8,11 +8,11 @@ The research question is what verified evidence exists for unsupported certainty
 
 Evidence classes stay separate:
 
-- **Independent academic research:** 17 entries in [bibliography](bibliography.md), checked from ACL pages and PDFs, arXiv API/HTML, CrossRef, author pages, and workshop listings. None of the six starting papers evaluates Gemini 4.
+- **Independent academic research:** 21 entries in [bibliography](bibliography.md), checked from ACL pages and PDFs, arXiv API/HTML, CrossRef, author pages, and workshop listings. None of the six starting papers evaluates Gemini 4.
 - **Historical methods and background:** 3 entries covering human overconfidence, trust in automation, and pre-GPT-5 agent reasoning and action trade-offs.
 - **Vendor-measured official material:** Gemini 4 model cards, four safety reports, the Hydrogen blog, and the deprecations page. These are Google-authored measurements on stated model versions and rubrics. They are not independent replication.
-- **Engineering and platform documentation:** 20 entries covering Gemini 4 cards and reports, platform installation and skill documentation, the Agent Skills specification, and OpenAI plugin packaging and submission rules.
-- **Community incident reports:** 16 verified forum, V2EX, NodeSeek, and GitHub entries. These are self-selected user reports, not population estimates. Model and channel are ambiguous in some entries, and logs or screenshots are often missing.
+- **Engineering and platform documentation:** 25 entries covering Gemini 4 cards and reports, platform installation and skill documentation, the Agent Skills specification, and OpenAI plugin packaging and submission rules.
+- **Community incident reports:** 5 selected primary reports, with 11 prior entries retained in the maintenance archive. These are self-selected user reports, not population estimates. Model and channel are ambiguous in some entries, and logs or screenshots are often missing.
 
 Status: controlled agent and model tests for this skill are NOT RUN. No claim of skill efficacy, prevalence, or model-wide behavior is made here. Findings below come from the verified research handoff for this alignment.
 
@@ -149,3 +149,12 @@ The normative rules live in [SKILL.md](../SKILL.md) and the four references unde
 - **Community evidence limits:** reports are self-selected and often lack logs, screenshots, or tool traces. Some name models only in replies, or involve Antigravity, proxy accounts, or overloaded services. NodeSeek dates are approximate where marked †. Positive counterevidence exists for Neon, Hydrogen, Argon, and Carbon. Do not infer prevalence or mental states from user reports.
 - **Bibliographic gaps:** final proceedings pagination and DOI for DoG, Agentic Abstention, and Stubborn or Sycophantic? were not located. OpenReview pages were challenge-blocked. Full text for ELEPHANT reproduction and author metadata for the anonymous TMLR submission were unavailable. Community searches were not exhaustive. All gaps are recorded in [bibliography](bibliography.md).
 - **Next step:** run the controlled design in [experimental design](experimental-design.md) with recorded model identifiers, versions, reasoning levels, prompts, tools, permissions, and artifacts. Keep vendor measurements, independent studies, and community incidents separate in every report.
+
+## New academic and harness findings — 2026-12-19
+
+- Ibrahim et al. (2026, Nature) compares training for warmth across five models. Increased inappropriate agreement and factual errors support testing unearned praise separately from factual acceptance. Gemini 4 was not studied.
+- Hong et al. (2025) measures multi-turn flip timing and frequency. Yang et al. (2026) distinguishes wrongful flips from deference on tasks the model cannot solve; correct rechecks must not be scored as failures.
+- Bhattacharjee et al. (2026) introduces validity-aware sycophancy probes and finds that inappropriate agreement depends on the validity and context of the user's view.
+- OpenCode [720f062](https://github.com/anomalyco/opencode/commit/720f062cd0d6f093cf442e694b90883fa8c9fa61) installed Gemini-specific prompt selection; [ea43a16](https://github.com/anomalyco/opencode/commit/ea43a16b7dc63039c9afcbba7ed05efaa094ab8c) removed that legacy prompt before Gemini 4 was released. The [pinned dev optimizer](https://github.com/anomalyco/opencode/blob/ea6132668942ba9e49bbe2a9253a934e8f1c7c56/packages/core/src/plugin/optimize.ts) contains no Gemini-specific override. Model causality requires the actual provider route, prompts, permissions, and tool trace.
+- Antigravity [Rules](https://antigravity.google/docs/rules/) and [Verification and guardrails](https://antigravity.google/docs/learn/verification-and-guardrails/) govern rule loading and tool execution boundaries. Keyword recognition does not enforce an action permission.
+- The revised A–J candidates are hand-selected, not empirically measured Gemini 4 phrase frequencies. Behavioral efficacy and diagnostic accuracy are NOT RUN.
