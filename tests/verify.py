@@ -311,10 +311,10 @@ for packaged_root in packaged_roots:
     assert (packaged_root / 'SKILL.md').is_file()
     assert sorted(p.name for p in (packaged_root / 'references').iterdir()) == sorted(reference_names)
 print('PASS: bilingual A-J and packaged skill parity')
-print('PASS: README chapters, docs links, reference parity, manifest v1.6.0, marketplace, license and icon parity')
+print('PASS: README chapters, docs links, reference parity, manifest v1.6.1, marketplace, license and icon parity')
 
 # Candidate keywords and research provenance (no measured model success is implied).
-blocks = re.findall(r'^### ([A-J])\\. ([^\\n]+)\\n- \\*\\*EN:\\*\\* ([^\\n]+)\\n- \\*\\*ZH:\\*\\* ([^\\n]+)', skill, re.M)
+blocks = re.findall(r'^### ([A-J])\. ([^\n]+)\n- \*\*EN:\*\* ([^\n]+)\n- \*\*ZH:\*\* ([^\n]+)', skill, re.M)
 assert [x[0] for x in blocks] == list('ABCDEFGHIJ')
 assert all(len(x[2].split(' | ')) >= 7 and len(x[3].split(' | ')) >= 7 for x in blocks)
 assert 'Sycophancy and praise review' in references['check-correct.md']
