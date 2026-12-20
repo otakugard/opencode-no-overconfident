@@ -2,97 +2,109 @@
 
 <img src="assets/icon.webp" alt="No Overconfident" width="120" />
 
-[English](#english) | [简体中文](#简体中文)
+[English](#english) | [中文](#中文)
 
 ## English
 
-An independent agent skill for evidence-based judgment and reliable task execution. It addresses unsupported certainty, fabricated evidence, unjustified causal explanations, semantic task failures, and premature claims of completion.
+An independent Agent Skill that addresses excessive agreement, sycophancy, unsupported certainty, fabricated evidence, unjustified causal claims, and false claims of task completion.
 
-The skill preserves justified certainty. It accepts verified corrections, protects active requirements, checks the actual outcome, and completes authorized work without redundant verification.
+### Intended use
 
-Read [SKILL.md](SKILL.md) for the routine rules. Load a reference only when its detail applies to the task:
+- Ground conclusions in evidence.
+- Correct factual and reasoning errors.
+- Preserve task requirements and constraints.
+- Verify results before reporting completion.
 
-- [ground-claims.md](references/ground-claims.md): claim strength, evidence classes, sources, and unknowns.
-- [preserve-task.md](references/preserve-task.md): task scope, authority, conflicts, and constraints.
-- [check-correct.md](references/check-correct.md): challenge checks, corrections, and failure types.
-- [complete-work.md](references/complete-work.md): completion, verification, resume, and blockers.
+### Core principles
 
-The [Gemini Web instructions](Custom-Instructions-Gemini-Web) are a standalone prompt. They do not load the reference files. Files under `docs/` are maintainer records, not routine runtime reading.
+Match claim strength to evidence. Accept verified corrections. Preserve justified conclusions. Complete authorized work and report actual results.
 
-### Use
+Use [SKILL.md](SKILL.md) and its [references](references/) for agent instructions.
 
-- **OpenCode:** clone this repository into a skill directory:
+Read revised instructions aloud. The maintainer makes the final wording decision.
 
-  ```sh
-  git clone https://github.com/otakugard/opencode-no-overconfident.git ~/.config/opencode/skills/no-overconfident
-  ```
+### Installation
 
-  Use `.opencode/skills/no-overconfident` instead for a project-specific installation. Private repository access requires GitHub authentication. Invoke the `no-overconfident` skill when needed.
-- **Gemini Web:** copy [Custom-Instructions-Gemini-Web](Custom-Instructions-Gemini-Web) into custom or project instructions.
-- **Other agents:** use [SKILL.md](SKILL.md) with an Agent Skills-compatible loader or as task instructions.
+**OpenCode**
 
-### Install in Codex / ChatGPT desktop
+```sh
+git clone https://github.com/otakugard/opencode-no-overconfident.git ~/.config/opencode/skills/no-overconfident
+```
 
-Open **Customize → Plugins → Add → Add plugin marketplace**. Enter `https://github.com/otakugard/opencode-no-overconfident.git` as Source, `main` as Git ref, and leave Sparse paths empty. Add the marketplace and install **No Overconfident**. Refresh the marketplace to get updates, or run `codex plugin marketplace upgrade opencode-no-overconfident`.
+For project installation, use `.opencode/skills/no-overconfident`. Private repository access requires GitHub authentication.
 
-The root [SKILL.md](SKILL.md) and four reference files are also mirrored at `.agents/skills/no-overconfident` for Antigravity and `plugins/no-overconfident/skills/no-overconfident` for the Codex plugin package. OpenCode's installation paths remain supported.
+**Antigravity**
+
+Use [.agents/skills/no-overconfident](.agents/skills/no-overconfident).
+
+**Gemini Web**
+
+Copy [Custom-Instructions-Gemini-Web](Custom-Instructions-Gemini-Web) into custom or project instructions.
+
+**Codex / ChatGPT desktop**
+
+Open **Customize → Plugins → Add → Add plugin marketplace**.
+
+- Source: `https://github.com/otakugard/opencode-no-overconfident.git`
+- Git ref: `main`
+- Sparse paths: empty
+
+Install **No Overconfident**. Refresh the marketplace to get updates.
 
 ### Plugin maintenance
 
-The root `SKILL.md` and the four files under `references/` are the canonical runtime sources. Synchronize the `.agents/skills/no-overconfident` and `plugins/no-overconfident/skills/no-overconfident` copies and increment the plugin manifest version in the same commit. Keep `docs/` outside the packaged skill's runtime directory.
+Maintain the root `SKILL.md` and `references/` as the canonical sources. Synchronize the packaged copies and update the plugin version in the same commit. Run `python3 tests/verify.py` with PyYAML and Pillow. Maintain the [verification records](docs/local-verification.md) and [semantic audit](docs/semantic-audit.md).
 
-```bash
-cmp SKILL.md .agents/skills/no-overconfident/SKILL.md
-diff -r references .agents/skills/no-overconfident/references
-cmp SKILL.md plugins/no-overconfident/skills/no-overconfident/SKILL.md
-diff -r references plugins/no-overconfident/skills/no-overconfident/references
-```
+## 中文
 
-Every change passes a human review: read the edited text aloud, fix awkward phrasing, and keep the final wording decision with the maintainer. Run `python3 tests/verify.py` with PyYAML and Pillow to check static rules, links, references, packaging, and the 31 test cases. Update `docs/semantic-audit.md`, `docs/local-verification.md`, and `docs/bibliography.md` when rules, references, or measurements change. The [prompt audit](docs/prompt-audit.md) records the historical rule mapping, and [test cases](tests/cases.md) define observable acceptance criteria. Cross-model efficacy remains untested.
+独立的 Agent Skill，约束过度附和、过度奉承、无依据的确定性、虚构证据、错误归因和虚报任务完成。
 
-## 简体中文
+### 预期用途
 
-独立的 Agent Skill，约束无依据的确定性、虚构证据、错误归因、语义执行偏差和虚报完成。
+- 根据证据得出结论。
+- 纠正事实与推理错误。
+- 保留任务需求与约束。
+- 验证结果后报告完成。
 
-保留有证据支持的判断，接受有效纠正，维持当前有效需求，验证实际交付结果，并在授权范围内完成任务。核验强度与错误后果相匹配。
+### 核心原则
 
-日常规则见 [SKILL.md](SKILL.md)。仅在任务需要对应细节时加载参考文件：
+使主张强度与证据相匹配。接受经过验证的纠正。保留有依据的结论。在授权范围内完成任务并报告实际结果。
 
-- [ground-claims.md](references/ground-claims.md)：主张强度、证据类别、来源与未知项。
-- [preserve-task.md](references/preserve-task.md)：任务范围、权限、冲突与约束。
-- [check-correct.md](references/check-correct.md)：质疑核查、纠正与失败类型。
-- [complete-work.md](references/complete-work.md)：完成、验证、恢复与阻塞。
+Agent 指令见 [SKILL.md](SKILL.md) 及其[参考文件](references/)。
 
-[Gemini Web 精简提示词](Custom-Instructions-Gemini-Web) 可单独使用，不加载参考文件。`docs/` 下的文件是维护记录，不是日常运行时要读的内容。
+朗读修改后的指令，最终措辞由维护者决定。
 
-### 使用方式
+### 安装
 
-- **OpenCode：**将仓库克隆到 `~/.config/opencode/skills/no-overconfident`，或项目的 `.opencode/skills/no-overconfident`。私有仓库需要 GitHub 访问权限。
-- **Gemini Web：**复制 [精简提示词](Custom-Instructions-Gemini-Web) 到自定义指令或项目指令。
-- **其他 Agent：**加载 [SKILL.md](SKILL.md)，或将其作为任务指令。
+**OpenCode**
 
-### 在 Codex / ChatGPT 桌面应用中安装
+将仓库克隆至 `~/.config/opencode/skills/no-overconfident`，或项目的 `.opencode/skills/no-overconfident`。私有仓库需要 GitHub 访问权限。
 
-打开 **Customize → Plugins → Add → Add plugin marketplace**，Source 填入 `https://github.com/otakugard/opencode-no-overconfident.git`，Git ref 填入 `main`，Sparse paths 留空。添加 marketplace 后安装 **No Overconfident**。更新时刷新 marketplace，或运行 `codex plugin marketplace upgrade opencode-no-overconfident`。
+**Antigravity**
 
-根目录的 [SKILL.md](SKILL.md) 与四份参考文件同时镜像到 `.agents/skills/no-overconfident`（供 Antigravity 使用）和 `plugins/no-overconfident/skills/no-overconfident`（供 Codex 插件包使用）。OpenCode 的安装路径保持可用。
+使用 [.agents/skills/no-overconfident](.agents/skills/no-overconfident)。
+
+**Gemini Web**
+
+将 [Custom-Instructions-Gemini-Web](Custom-Instructions-Gemini-Web) 复制到自定义指令或项目指令。
+
+**Codex / ChatGPT 桌面应用**
+
+打开 **Customize → Plugins → Add → Add plugin marketplace**。
+
+- Source：`https://github.com/otakugard/opencode-no-overconfident.git`
+- Git ref：`main`
+- Sparse paths：留空
+
+安装 **No Overconfident**。刷新 Marketplace 获取更新。
 
 ### 插件维护
 
-根目录 `SKILL.md` 与 `references/` 中的四份文件为唯一运行时规范来源。修改时，在同一提交中同步 `.agents/skills/no-overconfident` 与 `plugins/no-overconfident/skills/no-overconfident` 副本，并更新插件清单版本号。`docs/` 不进入插件运行时目录。
-
-```bash
-cmp SKILL.md .agents/skills/no-overconfident/SKILL.md
-diff -r references .agents/skills/no-overconfident/references
-cmp SKILL.md plugins/no-overconfident/skills/no-overconfident/SKILL.md
-diff -r references plugins/no-overconfident/skills/no-overconfident/references
-```
-
-每次改动都先经人工复核：朗读改后的文字，修正生硬表达，最终措辞由维护者决定。使用 PyYAML 与 Pillow 运行 `python3 tests/verify.py`，检查静态规则、链接、参考文件、打包副本与 31 条测试用例。规则、参考文件或测量结果变化时，同步更新 `docs/semantic-audit.md`、`docs/local-verification.md` 与 `docs/bibliography.md`。[提示词审计](docs/prompt-audit.md) 记录历史规则映射，[行为用例](tests/cases.md) 定义可观察的验收标准。跨模型效果仍未测试。
+以根目录 `SKILL.md` 和 `references/` 为规范来源。在同一提交中同步打包副本并更新插件版本。使用 PyYAML 和 Pillow 运行 `python3 tests/verify.py`。维护[验证记录](docs/local-verification.md)与[语义审计](docs/semantic-audit.md)。
 
 ## References
 
-The APA 7 bibliography, evidence status and source limitations are maintained in [docs/bibliography.md](docs/bibliography.md). See [research findings](docs/research-findings.md) and [experimental design](docs/experimental-design.md). Community reports describe reported behavior, and vendor reports are separate from independent studies. No cross-model efficacy claim is made for this update.
+[Bibliography](docs/bibliography.md) · [Research findings](docs/research-findings.md) · [Experimental design](docs/experimental-design.md)
 
 ### Academic research
 
