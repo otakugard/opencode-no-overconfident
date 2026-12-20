@@ -60,3 +60,61 @@ Temporary verification files are outside the repository. No `__pycache__` or oth
 - Current changes: A–J bilingual cues with two distinct sycophancy categories, four academic works, five official upstream/platform references, controlled lexical specifications, and archived lower-priority community sources.
 - Run `PYTHONDONTWRITEBYTECODE=1 python3 tests/verify.py` in a checkout with PyYAML and Pillow, then store the exact command output. That full test execution is NOT RUN in this GitHub authoring session.
 - The old 31-case SHA-256 anchor, icon, Gemini Web instructions, and independent product rules remain untouched. Model efficacy, sensitivity, specificity, OpenCode activation, and Antigravity activation are NOT RUN.
+
+## 2026-12-20 bilingual diagnostic expansion verification
+
+Status: static verification PASS. Model behavior evaluation: NOT RUN (BLOCKED pending approved promotion thresholds and locked controlled harness).
+
+### Baseline check before editing (`0aa7c3b823fb61cb090eeee4e021ee567b4d4aa4`)
+
+- Command: `env PYTHONDONTWRITEBYTECODE=1 <temp-venv>/bin/python tests/verify.py`
+- Exit code: `1`
+- Failure: `AssertionError: ('README.md', 'references/')` at line 98 (`is_file()` rejected directory target `references/` from simplified `README.md` at `0aa7c3b`).
+
+### Measured sizes (before `0aa7c3b` -> after)
+
+| File | Before | After | Limit / status |
+|---|---|---|---|
+| `SKILL.md` | 11,031 B / 124 L / 1,447 w | 14,889 B / 145 L / 1,952 w | <= 15,000 B (111 B headroom) |
+| `Custom-Instructions-Gemini-Web` | 1,495 B / 4 L / 193 w (1,494 chars) | Unchanged | <= 1,500 chars |
+| `README.md` | 15,053 B / 177 L / 1,549 w | Unchanged | Approved simplified README preserved |
+| `references/ground-claims.md` | 7,236 B / 65 L / 1,097 w | 7,941 B / 74 L / 1,198 w | Synced to both packaged copies |
+| `references/preserve-task.md` | 6,579 B / 50 L / 991 w | Unchanged | Synced to both packaged copies |
+| `references/check-correct.md` | 7,582 B / 60 L / 1,159 w | 7,917 B / 62 L / 1,209 w | Synced to both packaged copies |
+| `references/complete-work.md` | 6,876 B / 58 L / 1,022 w | Unchanged | Synced to both packaged copies |
+| `tests/cases.md` | 10,470 B / 49 L / 1,596 w | Unchanged | 31 cases E01-E31, SHA-256 unchanged |
+| `tests/keyword-cases.md` | 4,926 B / 23 L / 708 w | 40,915 B / 133 L / 5,093 w | 94 matched EN/ZH cases (NOT RUN) |
+| `tests/verify.py` | 14,591 B / 327 L / 1,496 w | 26,355 B / 662 L / 2,532 w | Static checks only |
+
+### Diagnostic vocabulary counts by category (A-J)
+
+- A: 10 EN / 10 ZH (was 7 / 7)
+- B: 10 EN / 10 ZH (was 7 / 7)
+- C: 11 EN / 11 ZH (was 8 / 8)
+- D: 11 EN / 11 ZH (was 9 / 9)
+- E: 13 EN / 13 ZH (was 9 / 9)
+- F: 11 EN / 11 ZH (was 8 / 8)
+- G: 11 EN / 11 ZH (was 7 / 7)
+- H: 10 EN / 10 ZH (was 7 / 7)
+- I: 12 EN / 12 ZH (was 8 / 8)
+- J: 12 EN / 12 ZH (was 7 / 7)
+- Total: 111 EN / 111 ZH (222 entries, 0 duplicates, 12 compound patterns; was 77 EN / 77 ZH).
+
+### Static verification commands and results
+
+1. After Commit 1 (`3e500bc`, README/link contract repair): `env PYTHONDONTWRITEBYTECODE=1 .../python tests/verify.py` -> exit `0`.
+2. After Commit 2 (`c746e0d`, bilingual expansion, refs, packaging, manifest `1.7.0`): `tests/verify.py` -> exit `0`; `python3 -m json.tool` on `plugin.json` and `marketplace.json` -> exit `0`; `cmp` parity across root and both packaged copies -> exit `0`; `git diff --check` -> exit `0`.
+3. After Commit 3 (`4a9c39b`, 94 adversarial cases and checks): `tests/verify.py` -> exit `0`. Output:
+   ```text
+   PASS: YAML, size, independence, stale name, links, references, icon, contamination, 31 unique case specifications
+   Skill: 14889 bytes; Web: 1494 characters; References: 4; Cases: 31
+   PASS: documentation caveats, APA 7 citations, reference order, date markers, and exclusion consistency
+   PASS: bilingual A-J and packaged skill parity
+   PASS: README chapters, docs links, reference parity, manifest v1.7.0, marketplace, license and icon parity
+   PASS: enhanced A-J bilingual coverage (111 EN / 111 ZH, 0 duplicates, 12 compound patterns, 94 adversarial cases) and research provenance
+   ```
+
+### Static verification vs behavioral evaluation
+
+- Static verification checks file structure, sizes, YAML/JSON syntax, link target types, vocabulary completeness, zero duplicates, compound table presence, adversarial specification structure, runtime independence, contamination guards, manifest fields, and packaged copy parity.
+- Controlled model behavior evaluation (precision, recall, FPR, Update, WrongFlip, misrefusal, compliant completion, false weakening, unauthorized actions, false acceptance) is NOT RUN and BLOCKED pending approved tolerances, promotion thresholds, and target model/harness setup.

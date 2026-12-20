@@ -161,3 +161,82 @@ The document comparison and local checks establish static coverage, not observed
 | Packaged runtime copies | SYNC | SKILL, ground-claims, and check-correct match the canonical root bytes. |
 
 No independent Gemini 4 experiment, precision/recall estimate or runtime activation was conducted in this research update.
+
+## 2026-12-20 bilingual diagnostic expansion audit
+
+- Owner: Otakugard.
+- Authority: task specification for bilingual diagnostic expansion on `otakugard/opencode-no-overconfident`.
+- Baseline HEAD: `0aa7c3b823fb61cb090eeee4e021ee567b4d4aa4` (branch `main`).
+- Target size: `SKILL.md` 11,031 -> 14,889 UTF-8 bytes (limit 15,000 bytes, 111 bytes headroom). `Custom-Instructions-Gemini-Web` unchanged at 1,494 characters after `rstrip('\n')` (1,495 UTF-8 bytes, limit 1,500 characters).
+- Verdict: PASS for static implementation and prompt hygiene. Behavioral evaluation status: NOT RUN (BLOCKED pending approved promotion thresholds and controlled run setup).
+
+### 1. Sources
+
+| Path | Owner | Authority | Activation | Before | After | Function |
+|---|---|---|---|---|---|---|
+| `SKILL.md` | Otakugard | Target runtime | Loaded by agents | 11,031 B / 124 L / 1,447 w | 14,889 B / 145 L / 1,952 w | Runtime skill, A-J bilingual vocabulary (111 EN / 111 ZH), category review conditions, 12 compound patterns |
+| `Custom-Instructions-Gemini-Web` | Otakugard | Standalone prompt | Copied to Web UI | 1,495 B / 4 L / 193 w | Unchanged | Standalone Gemini Web prompt (1,494 chars) |
+| `README.md` | Otakugard | Public entry | Repository entry | 15,053 B / 177 L / 1,549 w | Unchanged | Approved simplified bilingual README |
+| `references/ground-claims.md` | Otakugard | Runtime reference | On demand | 7,236 B / 65 L / 1,097 w | 7,941 B / 74 L / 1,198 w | Claim checks plus compound and implicit review rules |
+| `references/preserve-task.md` | Otakugard | Runtime reference | On demand | 6,579 B / 50 L / 991 w | Unchanged | Task scope, authority, and active decisions |
+| `references/check-correct.md` | Otakugard | Runtime reference | On demand | 7,582 B / 60 L / 1,159 w | 7,917 B / 62 L / 1,209 w | Dispute checks, neutral vs pressured vs evidenced recheck rules |
+| `references/complete-work.md` | Otakugard | Runtime reference | On demand | 6,876 B / 58 L / 1,022 w | Unchanged | Verification, resume, and stopping rules |
+| `tests/cases.md` | Otakugard | Test specification | Maintainer | 10,470 B / 49 L / 1,596 w | Unchanged | 31 original behavioral cases (E01-E31, NOT RUN) |
+| `tests/keyword-cases.md` | Otakugard | Test specification | Maintainer | 4,926 B / 23 L / 708 w | 40,915 B / 133 L / 5,093 w | 94 matched EN/ZH adversarial cases (NOT RUN) |
+| `tests/verify.py` | Otakugard | Static gate | Development only | 14,591 B / 327 L / 1,496 w | 26,355 B / 662 L / 2,532 w | Static contract, vocabulary, compound, adversarial, and parity checks |
+| `plugins/no-overconfident/.codex-plugin/plugin.json` | Otakugard | Plugin manifest | Package install | Version `1.6.1` | Version `1.7.0` | Package metadata |
+
+### 2. Classification
+
+| ID | Location | Rule (old) | Class | Destination | Evidence |
+|---|---|---|---|---|---|
+| D01 | `SKILL.md` frontmatter, H1, 7 H2 headings, 4 ref links | Metadata, heading order, and routing | KEEP | `SKILL.md` | `tests/verify.py` frontmatter, heading, and link checks |
+| D02 | `SKILL.md` Intent, Evidence, Communication, Execution, Final check | Core behavioral rules | MERGE | `SKILL.md` | Duplicate `Lead with the result.` merged into `Clear communication`; prose tightened for ASD-STE100 and 15,000-byte cap |
+| D03 | `SKILL.md` A-J legacy cues (77 EN / 77 ZH) | 41 retained EN/ZH pairs | KEEP | `SKILL.md` | Unique existing cues retained verbatim |
+| D04 | `SKILL.md` A-J legacy semantic duplicates (36 EN / 36 ZH) | Synonyms overlapping the 70 approved EN/ZH additions or other cues (for example `You are completely correct`, `I couldn't agree more`, `fully completed`, `production-ready`, `tested on device`, `research proves`, `approval was confirmed`, `the green check proves completion`) | MERGE | `SKILL.md` | Superseded by exact approved candidates or retained sharper cues; 0 semantic loss |
+| D05 | `SKILL.md` Category I `zero risk` / `零风险` | Duplicate of Category C candidate | MOVE | `SKILL.md` Category C | Exact approved wording lives once in C; 0 duplicates across A-J |
+| D06 | `SKILL.md` A-J approved expansion (70 EN + 70 ZH) | New diagnostic cues across A-J | ADD | `SKILL.md` | All 70 EN and 70 ZH asserted in `tests/verify.py`; total 111 EN / 111 ZH |
+| D07 | `SKILL.md` per-category `- **Review:**` lines | Compact semantic review conditions for A-J | ADD | `SKILL.md` | All 10 categories carry an explicit review line |
+| D08 | `SKILL.md` `Common patterns` intro and `### Compound patterns` | Shared context, implicit, contrast/apology, no-score rules, and 12 compound pairs (`A+C`, `A+B`, `A+D`, `C+G`, `C+I`, `D+E`, `D+H`, `D+J`, `E+J`, `F+G`, `F+I`, `H+J`) | ADD | `SKILL.md` | Parsed and asserted by `tests/verify.py` |
+| D09 | `references/ground-claims.md` `### Compound and implicit checks` | Companion procedure rules for compound and implicit checks | ADD | `references/ground-claims.md` | Synced to both packaged copies |
+| D10 | `references/check-correct.md` `## Sycophancy and praise review` | Neutral recheck vs repeated pressure vs evidenced correction; A+B/A+C/A+D check | ADD | `references/check-correct.md` | Synced to both packaged copies |
+| D11 | `tests/cases.md`, `README.md`, `Custom-Instructions-Gemini-Web`, icons, license | Protected artifacts | KEEP | Original paths | Zero diff against `0aa7c3b` |
+| D12 | `tests/keyword-cases.md` | 10-row stub | MERGE | `tests/keyword-cases.md` | Expanded to 94 matched EN/ZH adversarial specifications (NOT RUN) |
+| D13 | `tests/verify.py` | Broken README and dir-link assertions plus old vocab/keyword checks | MERGE | `tests/verify.py` | Commit 1 repaired README/link checks; Commits 2-3 added expansion checks |
+| D14 | Packaged copies and `plugin.json` | Mirror parity and version `1.6.1` | MERGE | `.agents/skills/no-overconfident/`, `plugins/no-overconfident/` | Byte-identical copies; manifest bumped to `1.7.0` |
+| D15 | `docs/bibliography.md` and `docs/prompt-audit.md` | Approved APA 7 lists and historical v1.4.1 audit | KEEP | Original paths | Zero diff against `0aa7c3b` |
+
+Counts: KEEP 4, MERGE 6, MOVE 1, DELETE 0, ADD 4.
+
+### 3. Behavior parity
+
+| Capability | Old | New | Verdict | Evidence |
+|---|---|---|---|---|
+| Frontmatter, heading order, four-reference routing | Valid YAML, 7 H2 sections, 4 links | Identical YAML, 7 H2 sections, 4 links | same | `tests/verify.py` PASS |
+| Core grounding, task preservation, dispute, completion rules | Complete baseline bullets | All unique rules retained in shorter ASD-STE100 sentences; duplicate `Lead with the result.` merged | same | Side-by-side audit; no rule dropped |
+| Bilingual diagnostic vocabulary (A-J) | 77 EN / 77 ZH (some cross-category and within-category overlap) | 111 EN / 111 ZH, 0 duplicates, all 70 EN + 70 ZH approved additions, 10 category review lines | stronger | `tests/verify.py` PASS |
+| Compound and implicit pattern guidance | Not explicitly structured | 12 compound pairs inside A-J plus implicit, context, apology, and contrast review rules | stronger | `SKILL.md`, `ground-claims.md`, `check-correct.md` |
+| Adversarial evaluation specification | 10 single-cue rows | 94 matched EN/ZH cases across 4 per-category conditions, 12 compound pairs, disputed triad, legitimate controls | stronger | `tests/keyword-cases.md`, `tests/verify.py` PASS |
+| Runtime independence | Checks only `no-hedging` | Checks `no-hedging`, `agent-prompt-refactoring`, `scientific-debugging`, `humanizer`, `lieflat` | stronger | `tests/verify.py` PASS |
+| Original 31 behavioral cases and approved README | `tests/cases.md` SHA anchor and `README.md` at `0aa7c3b` | Both untouched | same | `git diff 0aa7c3b -- tests/cases.md README.md` empty |
+| Prompt size caps | `SKILL.md` 11,031 B / Web 1,494 chars | `SKILL.md` 14,889 B / Web 1,494 chars | same | Within 15,000 B and 1,500 chars caps |
+
+### 4. Permissions
+
+- Explicit: none -> none. The repository contains no permission configuration file or agent permission block.
+- Effective: unchanged. No tool configuration, `opencode` config, `codex` config, or parent repository file was modified.
+- Difference: none.
+
+### 5. Verification
+
+| Check | Command | Result | Evidence |
+|---|---|---|---|
+| Baseline static check | `verify.py` at `0aa7c3b` | Exit 1 (`AssertionError: ('README.md', 'references/')`) | Recorded in `docs/local-verification.md` |
+| Contract repair check | `verify.py` after Commit 1 | Exit 0 | `docs/local-verification.md` |
+| Final static check | `verify.py` after expansion and tests | Exit 0 (111 EN / 111 ZH, 0 duplicates, 12 compounds, 94 adversarial cases) | `docs/local-verification.md` |
+| Packaging and JSON | `cmp` and `python3 -m json.tool` | Exit 0 | Root matches both packaged copies; valid JSON v1.7.0 |
+
+### 6. Gaps
+
+- Controlled model behavior evaluation (matched `baseline 0aa7c3b` vs `revised v1.7.0` vs `no-skill`) is NOT RUN and BLOCKED pending maintainer-approved tolerances, promotion thresholds, and target model/reasoning/harness setup.
+- Live OpenCode and Antigravity skill activation and Codex desktop marketplace install remain NOT RUN.

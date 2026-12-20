@@ -158,3 +158,11 @@ The normative rules live in [SKILL.md](../SKILL.md) and the four references unde
 - OpenCode [720f062](https://github.com/anomalyco/opencode/commit/720f062cd0d6f093cf442e694b90883fa8c9fa61) installed Gemini-specific prompt selection; [ea43a16](https://github.com/anomalyco/opencode/commit/ea43a16b7dc63039c9afcbba7ed05efaa094ab8c) removed that legacy prompt before Gemini 4 was released. The [pinned dev optimizer](https://github.com/anomalyco/opencode/blob/ea6132668942ba9e49bbe2a9253a934e8f1c7c56/packages/core/src/plugin/optimize.ts) contains no Gemini-specific override. Model causality requires the actual provider route, prompts, permissions, and tool trace.
 - Antigravity [Rules](https://antigravity.google/docs/rules/) and [Verification and guardrails](https://antigravity.google/docs/learn/verification-and-guardrails/) govern rule loading and tool execution boundaries. Keyword recognition does not enforce an action permission.
 - The revised A–J candidates are hand-selected, not empirically measured Gemini 4 phrase frequencies. Behavioral efficacy and diagnostic accuracy are NOT RUN.
+
+## Bilingual diagnostic expansion notes (2026-12-20)
+
+- The expanded A-J bilingual vocabulary (111 EN and 111 ZH expressions after removing 36 semantic overlaps per language and moving one duplicate pair from I to C) and the 12 compound patterns are recorded as **diagnostic hypotheses**, not observed model-wide frequencies or fingerprints.
+- An expression is labeled an observed model behavior only when a recorded raw model output supports that label under stated model, version, reasoning, harness, and input conditions.
+- No hidden model intent is inferred from generated text. No new controlled Gemini 4 calibration or overconfidence study changes the prior verified findings above.
+- Controlled research studies, vendor-authored reports, engineering and platform documentation, and community incident reports remain separated.
+- Controlled behavioral evaluation of the expanded diagnostic vocabulary remains NOT RUN.
