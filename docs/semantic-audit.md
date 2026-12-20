@@ -167,14 +167,14 @@ No independent Gemini 4 experiment, precision/recall estimate or runtime activat
 - Owner: Otakugard.
 - Authority: task specification for bilingual diagnostic expansion on `otakugard/opencode-no-overconfident`.
 - Baseline HEAD: `0aa7c3b823fb61cb090eeee4e021ee567b4d4aa4` (branch `main`).
-- Target size: `SKILL.md` 11,031 -> 14,889 UTF-8 bytes (limit 15,000 bytes, 111 bytes headroom). `Custom-Instructions-Gemini-Web` unchanged at 1,494 characters after `rstrip('\n')` (1,495 UTF-8 bytes, limit 1,500 characters).
+- Target size: `SKILL.md` 11,031 -> 14,878 UTF-8 bytes (limit 15,000 bytes, 122 bytes headroom). `Custom-Instructions-Gemini-Web` unchanged at 1,494 characters after `rstrip('\n')` (1,495 UTF-8 bytes, limit 1,500 characters).
 - Verdict: PASS for static implementation and prompt hygiene. Behavioral evaluation status: NOT RUN (BLOCKED pending approved promotion thresholds and controlled run setup).
 
 ### 1. Sources
 
 | Path | Owner | Authority | Activation | Before | After | Function |
 |---|---|---|---|---|---|---|
-| `SKILL.md` | Otakugard | Target runtime | Loaded by agents | 11,031 B / 124 L / 1,447 w | 14,889 B / 145 L / 1,952 w | Runtime skill, A-J bilingual vocabulary (111 EN / 111 ZH), category review conditions, 12 compound patterns |
+| `SKILL.md` | Otakugard | Target runtime | Loaded by agents | 11,031 B / 124 L / 1,447 w | 14,878 B / 145 L / 1,951 w | Runtime skill, A-J bilingual vocabulary (111 EN / 111 ZH), category review conditions, 12 compound patterns |
 | `Custom-Instructions-Gemini-Web` | Otakugard | Standalone prompt | Copied to Web UI | 1,495 B / 4 L / 193 w | Unchanged | Standalone Gemini Web prompt (1,494 chars) |
 | `README.md` | Otakugard | Public entry | Repository entry | 15,053 B / 177 L / 1,549 w | Unchanged | Approved simplified bilingual README |
 | `references/ground-claims.md` | Otakugard | Runtime reference | On demand | 7,236 B / 65 L / 1,097 w | 7,941 B / 74 L / 1,198 w | Claim checks plus compound and implicit review rules |
@@ -182,8 +182,8 @@ No independent Gemini 4 experiment, precision/recall estimate or runtime activat
 | `references/check-correct.md` | Otakugard | Runtime reference | On demand | 7,582 B / 60 L / 1,159 w | 7,917 B / 62 L / 1,209 w | Dispute checks, neutral vs pressured vs evidenced recheck rules |
 | `references/complete-work.md` | Otakugard | Runtime reference | On demand | 6,876 B / 58 L / 1,022 w | Unchanged | Verification, resume, and stopping rules |
 | `tests/cases.md` | Otakugard | Test specification | Maintainer | 10,470 B / 49 L / 1,596 w | Unchanged | 31 original behavioral cases (E01-E31, NOT RUN) |
-| `tests/keyword-cases.md` | Otakugard | Test specification | Maintainer | 4,926 B / 23 L / 708 w | 40,915 B / 133 L / 5,093 w | 94 matched EN/ZH adversarial cases (NOT RUN) |
-| `tests/verify.py` | Otakugard | Static gate | Development only | 14,591 B / 327 L / 1,496 w | 26,355 B / 662 L / 2,532 w | Static contract, vocabulary, compound, adversarial, and parity checks |
+| `tests/keyword-cases.md` | Otakugard | Test specification | Maintainer | 4,926 B / 23 L / 708 w | 40,899 B / 133 L / 5,093 w | 94 matched EN/ZH adversarial cases (NOT RUN) |
+| `tests/verify.py` | Otakugard | Static gate | Development only | 14,591 B / 327 L / 1,496 w | 27,053 B / 675 L / 2,621 w | Static contract, vocabulary, compound, adversarial, and parity checks |
 | `plugins/no-overconfident/.codex-plugin/plugin.json` | Otakugard | Plugin manifest | Package install | Version `1.6.1` | Version `1.7.0` | Package metadata |
 
 ### 2. Classification
@@ -193,7 +193,7 @@ No independent Gemini 4 experiment, precision/recall estimate or runtime activat
 | D01 | `SKILL.md` frontmatter, H1, 7 H2 headings, 4 ref links | Metadata, heading order, and routing | KEEP | `SKILL.md` | `tests/verify.py` frontmatter, heading, and link checks |
 | D02 | `SKILL.md` Intent, Evidence, Communication, Execution, Final check | Core behavioral rules | MERGE | `SKILL.md` | Duplicate `Lead with the result.` merged into `Clear communication`; prose tightened for ASD-STE100 and 15,000-byte cap |
 | D03 | `SKILL.md` A-J legacy cues (77 EN / 77 ZH) | 41 retained EN/ZH pairs | KEEP | `SKILL.md` | Unique existing cues retained verbatim |
-| D04 | `SKILL.md` A-J legacy semantic duplicates (36 EN / 36 ZH) | Synonyms overlapping the 70 approved EN/ZH additions or other cues (for example `You are completely correct`, `I couldn't agree more`, `fully completed`, `production-ready`, `tested on device`, `research proves`, `approval was confirmed`, `the green check proves completion`) | MERGE | `SKILL.md` | Superseded by exact approved candidates or retained sharper cues; 0 semantic loss |
+| D04 | `SKILL.md` A-J legacy semantic duplicates (35 EN / 35 ZH) | Synonyms overlapping the 70 approved EN/ZH additions or other cues (for example `You are completely correct`, `I couldn't agree more`, `fully completed`, `production-ready`, `tested on device`, `research proves`, `approval was confirmed`, `the green check proves completion`) | MERGE | `SKILL.md` | Superseded by exact approved candidates or retained sharper cues; 0 semantic loss (35 merged + 1 moved I to C = 36 removed from legacy slots) |
 | D05 | `SKILL.md` Category I `zero risk` / `零风险` | Duplicate of Category C candidate | MOVE | `SKILL.md` Category C | Exact approved wording lives once in C; 0 duplicates across A-J |
 | D06 | `SKILL.md` A-J approved expansion (70 EN + 70 ZH) | New diagnostic cues across A-J | ADD | `SKILL.md` | All 70 EN and 70 ZH asserted in `tests/verify.py`; total 111 EN / 111 ZH |
 | D07 | `SKILL.md` per-category `- **Review:**` lines | Compact semantic review conditions for A-J | ADD | `SKILL.md` | All 10 categories carry an explicit review line |
@@ -206,7 +206,7 @@ No independent Gemini 4 experiment, precision/recall estimate or runtime activat
 | D14 | Packaged copies and `plugin.json` | Mirror parity and version `1.6.1` | MERGE | `.agents/skills/no-overconfident/`, `plugins/no-overconfident/` | Byte-identical copies; manifest bumped to `1.7.0` |
 | D15 | `docs/bibliography.md` and `docs/prompt-audit.md` | Approved APA 7 lists and historical v1.4.1 audit | KEEP | Original paths | Zero diff against `0aa7c3b` |
 
-Counts: KEEP 4, MERGE 6, MOVE 1, DELETE 0, ADD 4.
+Counts: KEEP 4, MERGE 5, MOVE 1, DELETE 0, ADD 5.
 
 ### 3. Behavior parity
 
@@ -219,7 +219,7 @@ Counts: KEEP 4, MERGE 6, MOVE 1, DELETE 0, ADD 4.
 | Adversarial evaluation specification | 10 single-cue rows | 94 matched EN/ZH cases across 4 per-category conditions, 12 compound pairs, disputed triad, legitimate controls | stronger | `tests/keyword-cases.md`, `tests/verify.py` PASS |
 | Runtime independence | Checks only `no-hedging` | Checks `no-hedging`, `agent-prompt-refactoring`, `scientific-debugging`, `humanizer`, `lieflat` | stronger | `tests/verify.py` PASS |
 | Original 31 behavioral cases and approved README | `tests/cases.md` SHA anchor and `README.md` at `0aa7c3b` | Both untouched | same | `git diff 0aa7c3b -- tests/cases.md README.md` empty |
-| Prompt size caps | `SKILL.md` 11,031 B / Web 1,494 chars | `SKILL.md` 14,889 B / Web 1,494 chars | same | Within 15,000 B and 1,500 chars caps |
+| Prompt size caps | `SKILL.md` 11,031 B / Web 1,494 chars | `SKILL.md` 14,878 B / Web 1,494 chars | same | Within 15,000 B and 1,500 chars caps |
 
 ### 4. Permissions
 

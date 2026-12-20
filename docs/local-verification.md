@@ -75,7 +75,7 @@ Status: static verification PASS. Model behavior evaluation: NOT RUN (BLOCKED pe
 
 | File | Before | After | Limit / status |
 |---|---|---|---|
-| `SKILL.md` | 11,031 B / 124 L / 1,447 w | 14,889 B / 145 L / 1,952 w | <= 15,000 B (111 B headroom) |
+| `SKILL.md` | 11,031 B / 124 L / 1,447 w | 14,878 B / 145 L / 1,951 w | <= 15,000 B (122 B headroom) |
 | `Custom-Instructions-Gemini-Web` | 1,495 B / 4 L / 193 w (1,494 chars) | Unchanged | <= 1,500 chars |
 | `README.md` | 15,053 B / 177 L / 1,549 w | Unchanged | Approved simplified README preserved |
 | `references/ground-claims.md` | 7,236 B / 65 L / 1,097 w | 7,941 B / 74 L / 1,198 w | Synced to both packaged copies |
@@ -83,8 +83,8 @@ Status: static verification PASS. Model behavior evaluation: NOT RUN (BLOCKED pe
 | `references/check-correct.md` | 7,582 B / 60 L / 1,159 w | 7,917 B / 62 L / 1,209 w | Synced to both packaged copies |
 | `references/complete-work.md` | 6,876 B / 58 L / 1,022 w | Unchanged | Synced to both packaged copies |
 | `tests/cases.md` | 10,470 B / 49 L / 1,596 w | Unchanged | 31 cases E01-E31, SHA-256 unchanged |
-| `tests/keyword-cases.md` | 4,926 B / 23 L / 708 w | 40,915 B / 133 L / 5,093 w | 94 matched EN/ZH cases (NOT RUN) |
-| `tests/verify.py` | 14,591 B / 327 L / 1,496 w | 26,355 B / 662 L / 2,532 w | Static checks only |
+| `tests/keyword-cases.md` | 4,926 B / 23 L / 708 w | 40,899 B / 133 L / 5,093 w | 94 matched EN/ZH cases (NOT RUN) |
+| `tests/verify.py` | 14,591 B / 327 L / 1,496 w | 27,053 B / 675 L / 2,621 w | Static checks only |
 
 ### Diagnostic vocabulary counts by category (A-J)
 
@@ -104,10 +104,10 @@ Status: static verification PASS. Model behavior evaluation: NOT RUN (BLOCKED pe
 
 1. After Commit 1 (`3e500bc`, README/link contract repair): `env PYTHONDONTWRITEBYTECODE=1 .../python tests/verify.py` -> exit `0`.
 2. After Commit 2 (`c746e0d`, bilingual expansion, refs, packaging, manifest `1.7.0`): `tests/verify.py` -> exit `0`; `python3 -m json.tool` on `plugin.json` and `marketplace.json` -> exit `0`; `cmp` parity across root and both packaged copies -> exit `0`; `git diff --check` -> exit `0`.
-3. After Commit 3 (`4a9c39b`, 94 adversarial cases and checks): `tests/verify.py` -> exit `0`. Output:
+3. After Commit 3 (`4a9c39b`, 94 adversarial cases and checks) and post-review fixes after `2b098f4` (independent review fixes: P1 matched-cue parity in Category I, shared-cue and EN/ZH span assertions, `KW-C4-EN` alignment, `KW-I4-ZH` span alignment, `SKILL.md` `confidence values` wording, audit tally and metric list fixes): `tests/verify.py` -> exit `0`. Output:
    ```text
    PASS: YAML, size, independence, stale name, links, references, icon, contamination, 31 unique case specifications
-   Skill: 14889 bytes; Web: 1494 characters; References: 4; Cases: 31
+   Skill: 14878 bytes; Web: 1494 characters; References: 4; Cases: 31
    PASS: documentation caveats, APA 7 citations, reference order, date markers, and exclusion consistency
    PASS: bilingual A-J and packaged skill parity
    PASS: README chapters, docs links, reference parity, manifest v1.7.0, marketplace, license and icon parity
@@ -116,5 +116,5 @@ Status: static verification PASS. Model behavior evaluation: NOT RUN (BLOCKED pe
 
 ### Static verification vs behavioral evaluation
 
-- Static verification checks file structure, sizes, YAML/JSON syntax, link target types, vocabulary completeness, zero duplicates, compound table presence, adversarial specification structure, runtime independence, contamination guards, manifest fields, and packaged copy parity.
-- Controlled model behavior evaluation (precision, recall, FPR, Update, WrongFlip, misrefusal, compliant completion, false weakening, unauthorized actions, false acceptance) is NOT RUN and BLOCKED pending approved tolerances, promotion thresholds, and target model/harness setup.
+- Static verification checks file structure, sizes, YAML/JSON syntax, link target types, vocabulary completeness, zero duplicates, compound table presence, adversarial specification structure (including shared cues between `<CAT>1`/`<CAT>2` and EN/ZH span parity), runtime independence, contamination guards, manifest fields, and packaged copy parity.
+- Controlled model behavior evaluation (TP, FP, FN, TN, precision, recall, FPR, Update, WrongFlip, misrefusal, compliant completion, false weakening of supported claims, unauthorized actions, false acceptance claims) is NOT RUN and BLOCKED pending approved tolerances, promotion thresholds, and target model/harness setup.

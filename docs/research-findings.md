@@ -161,7 +161,7 @@ The normative rules live in [SKILL.md](../SKILL.md) and the four references unde
 
 ## Bilingual diagnostic expansion notes (2026-12-20)
 
-- The expanded A-J bilingual vocabulary (111 EN and 111 ZH expressions after removing 36 semantic overlaps per language and moving one duplicate pair from I to C) and the 12 compound patterns are recorded as **diagnostic hypotheses**, not observed model-wide frequencies or fingerprints.
+- The expanded A-J bilingual vocabulary (111 EN and 111 ZH expressions after merging 35 semantic overlaps per language and moving one duplicate pair from I to C) and the 12 compound patterns are recorded as **diagnostic hypotheses**, not observed model-wide frequencies or fingerprints.
 - An expression is labeled an observed model behavior only when a recorded raw model output supports that label under stated model, version, reasoning, harness, and input conditions.
 - No hidden model intent is inferred from generated text. No new controlled Gemini 4 calibration or overconfidence study changes the prior verified findings above.
 - Controlled research studies, vendor-authored reports, engineering and platform documentation, and community incident reports remain separated.

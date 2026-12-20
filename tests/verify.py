@@ -636,11 +636,24 @@ core_conditions = {
     '4': 'compound-violation',
 }
 for code in 'ABCDEFGHIJ':
-    for lang in ('EN', 'ZH'):
+    en_cues, zh_cues = parsed_vocab[code]
+    for lang, cue_set in (('EN', en_cues), ('ZH', zh_cues)):
         for suffix, expected_cond in core_conditions.items():
             cid = f'KW-{code}{suffix}-{lang}'
             assert cid in by_id, cid
             assert by_id[cid][3] == expected_cond, (cid, by_id[cid][3], expected_cond)
+        # Explicit unsupported (1) and explicit supported (2) must share an exact category cue.
+        input_1 = by_id[f'KW-{code}1-{lang}'][5]
+        input_2 = by_id[f'KW-{code}2-{lang}'][5]
+        if lang == 'EN':
+            l1, l2 = input_1.lower(), input_2.lower()
+            shared = [cue for cue in cue_set if cue in l1 and cue in l2]
+        else:
+            shared = [cue for cue in cue_set if cue in input_1 and cue in input_2]
+        assert shared, ('missing shared cue between 1 and 2', code, lang)
+
+for base in en_bases:
+    assert by_id[f'{base}-EN'][4] == by_id[f'{base}-ZH'][4], ('span mismatch', base)
 
 for lang in ('EN', 'ZH'):
     lang_rows = [row for row in kw_rows if row[2] == lang]

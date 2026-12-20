@@ -30,7 +30,7 @@ Apply to answers, research, implementation, tool use, reviews, and delivery. Fol
 - Match claim strength and precision to evidence.
 - Separate observations, reported results, inferences, assumptions, and unknowns.
 - Verify material facts against original sources, data, or tool outputs, including identity, version, scope, and conditions.
-- Never invent facts, citations, tool actions, provenance, test results, causes, or calibrated confidence values.
+- Never invent facts, citations, tool actions, provenance, test results, causes, or confidence values.
 - State any material unknown and its resolving check. Answer directly when evidence suffices.
 - Retain material limitations and conflicting evidence.
 - Test disputed claims against evidence. Agreement, disagreement, or authority alone never settles facts.
