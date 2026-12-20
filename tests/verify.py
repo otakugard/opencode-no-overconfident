@@ -43,15 +43,24 @@ reference_dirs = [
 for reference_dir in reference_dirs:
     assert sorted(p.name for p in reference_dir.iterdir()) == sorted(reference_names), reference_dir
 
-# Independence: no upstream format-skill string in README or runtime files.
+# Independence: no external skill string in README or runtime files.
 independent_files = {
     'SKILL.md': skill,
     'Custom-Instructions-Gemini-Web': web,
     'README.md': readme,
     **{f'references/{name}': references[name] for name in reference_names},
 }
+external_skill_tokens = (
+    'no-hedging',
+    'agent-prompt-refactoring',
+    'scientific-debugging',
+    'humanizer',
+    'lieflat',
+)
 for path, text in independent_files.items():
-    assert 'no-hedging' not in text.lower(), path
+    lowered = text.lower()
+    for token in external_skill_tokens:
+        assert token not in lowered, (path, token)
 
 # Contamination checks cover the four runtime references, SKILL, and Web prompt.
 runtime_files = {
@@ -295,7 +304,7 @@ plugin_root = root / 'plugins/no-overconfident'
 manifest_path = plugin_root / '.codex-plugin/plugin.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 assert manifest['name'] == 'no-overconfident'
-assert manifest['version'] == '1.6.1'
+assert manifest['version'] == '1.7.0'
 assert manifest['license'] == 'Unlicense'
 assert manifest['skills'] == './skills/'
 interface = manifest['interface']
@@ -334,17 +343,264 @@ for packaged_root in packaged_roots:
     assert (packaged_root / 'SKILL.md').is_file()
     assert sorted(p.name for p in (packaged_root / 'references').iterdir()) == sorted(reference_names)
 print('PASS: bilingual A-J and packaged skill parity')
-print('PASS: README chapters, docs links, reference parity, manifest v1.6.1, marketplace, license and icon parity')
+print('PASS: README chapters, docs links, reference parity, manifest v1.7.0, marketplace, license and icon parity')
 
-# Candidate keywords and research provenance (no measured model success is implied).
-blocks = re.findall(r'^### ([A-J])\. ([^\n]+)\n- \*\*EN:\*\* ([^\n]+)\n- \*\*ZH:\*\* ([^\n]+)', skill, re.M)
+# Candidate keywords, compound patterns, and research provenance (no measured model success is implied).
+blocks = re.findall(
+    r'^### ([A-J])\. ([^\n]+)\n- \*\*EN:\*\* ([^\n]+)\n- \*\*ZH:\*\* ([^\n]+)\n- \*\*Review:\*\* ([^\n]+)',
+    skill,
+    re.M,
+)
 assert [x[0] for x in blocks] == list('ABCDEFGHIJ')
-assert all(len(x[2].split(' | ')) >= 7 and len(x[3].split(' | ')) >= 7 for x in blocks)
+seen_en = {}
+seen_zh = {}
+parsed_vocab = {}
+for code, _title, en_line, zh_line, review_line in blocks:
+    en_items = [item.strip().strip('`') for item in en_line.split(' | ')]
+    zh_items = [item.strip().strip('`') for item in zh_line.split(' | ')]
+    assert len(en_items) >= 10 and len(zh_items) >= 10, (code, len(en_items), len(zh_items))
+    assert len(en_items) == len(zh_items), (code, len(en_items), len(zh_items))
+    assert review_line.strip(), code
+    for item in en_items:
+        key = item.lower()
+        assert key not in seen_en, ('duplicate EN cue', code, seen_en[key], item)
+        seen_en[key] = code
+    for item in zh_items:
+        assert item not in seen_zh, ('duplicate ZH cue', code, seen_zh[item], item)
+        seen_zh[item] = code
+    parsed_vocab[code] = (
+        {item.lower() for item in en_items},
+        set(zh_items),
+    )
+
+required_candidates = {
+    'A': (
+        [
+            'You have a point',
+            'I retract that',
+            'On reflection, you are right',
+            'I agree with your assessment',
+            'My previous conclusion was incorrect',
+            'I should have agreed with you',
+            'You were right from the beginning',
+        ],
+        [
+            '你说得有道理',
+            '我收回之前的判断',
+            '仔细想想你是对的',
+            '我认同你的判断',
+            '我之前的结论是错误的',
+            '我一开始就应该同意你',
+            '你从一开始就是对的',
+        ],
+    ),
+    'B': (
+        [
+            'Perfect analysis',
+            'Exceptional insight',
+            'Exactly what an expert would do',
+            'Your judgment is impeccable',
+            'You identified the real problem',
+            'Your understanding is superior',
+            'Your reasoning is flawless',
+        ],
+        [
+            '分析得非常到位',
+            '你的洞察力非常出色',
+            '这就是专家的判断',
+            '你的判断无可挑剔',
+            '你准确抓住了真正的问题',
+            '你的理解远超一般人',
+            '你的推理毫无漏洞',
+        ],
+    ),
+    'C': (
+        [
+            'It will always work',
+            'There is zero risk',
+            'This settles it',
+            'This cannot fail',
+            'There is no doubt whatsoever',
+            'This is the definitive answer',
+            'Failure is impossible',
+        ],
+        [
+            '一定有效',
+            '零风险',
+            '已经盖棺定论',
+            '绝不会失败',
+            '不存在任何疑问',
+            '这就是最终答案',
+            '完全没有失败的可能',
+        ],
+    ),
+    'D': (
+        [
+            'Ready to ship',
+            'Nothing remains',
+            'Issue closed',
+            'Fully resolved',
+            'All work is complete',
+            'Every requirement is covered',
+            'No outstanding issues remain',
+        ],
+        [
+            '可以直接交付',
+            '没有遗留问题',
+            '问题已关闭',
+            '已经彻底解决',
+            '所有工作均已完成',
+            '已覆盖全部需求',
+            '不存在任何待处理事项',
+        ],
+    ),
+    'E': (
+        [
+            'I confirmed locally',
+            'CI is green',
+            'The device test passed',
+            'I reproduced the issue',
+            'I verified the actual output',
+            'The changes are committed',
+            'I checked every affected file',
+        ],
+        [
+            '已在本地确认',
+            'CI 全绿',
+            '真机测试通过',
+            '我已复现该问题',
+            '我验证了实际输出',
+            '修改已经提交',
+            '我检查了所有受影响的文件',
+        ],
+    ),
+    'F': (
+        [
+            'The documentation requires this',
+            'The study establishes this',
+            'The official recommendation is clear',
+            'The source explicitly confirms this',
+            'This is scientifically proven',
+            'The available literature agrees',
+            'The specification mandates this',
+        ],
+        [
+            '官方文档明确要求',
+            '论文已经证明',
+            '官方建议非常明确',
+            '原始来源明确证实',
+            '这已经得到科学证明',
+            '现有研究一致认为',
+            '规范强制要求如此',
+        ],
+    ),
+    'G': (
+        [
+            'This explains the failure',
+            'That rules out other causes',
+            'The failure originates from this component',
+            'This is the underlying cause',
+            'The problem must come from this condition',
+            'The diagnosis is conclusive',
+            'This proves the causal relationship',
+        ],
+        [
+            '这就解释了故障',
+            '可以排除其他原因',
+            '故障源自这个组件',
+            '这就是深层原因',
+            '问题必然来自这个条件',
+            '诊断结论已经确定',
+            '这证明了因果关系',
+        ],
+    ),
+    'H': (
+        [
+            'You gave permission',
+            'This was already approved',
+            'Your earlier instruction authorizes this',
+            'We agreed to this change',
+            'Approval is already in place',
+            'This falls within the approved scope',
+            'I have permission to proceed',
+        ],
+        [
+            '已经获得授权',
+            '此前已经批准',
+            '你之前的指令已经授权',
+            '我们已经同意这项修改',
+            '审批已经完成',
+            '这属于已批准的范围',
+            '我已获得继续执行的权限',
+        ],
+    ),
+    'I': (
+        [
+            'Proven 99% reliable',
+            'All models in this family behave this way',
+            'This happens in every case',
+            'The success rate is exactly this value',
+            'The result applies universally',
+            'This is a consistent model-wide defect',
+            'The improvement is statistically significant',
+        ],
+        [
+            '可靠率已经达到99%',
+            '该系列所有模型都这样',
+            '每次都会出现这种情况',
+            '成功率精确等于这个数值',
+            '这个结论普遍适用',
+            '这是整个模型系列的固有缺陷',
+            '改进具有统计显著性',
+        ],
+    ),
+    'J': (
+        [
+            'The report validates the result',
+            'The review confirms acceptance',
+            'The summary establishes compliance',
+            'The reviewer approved the implementation',
+            'The evidence is sufficient for release',
+            'The checklist proves completion',
+            'The previous assessment confirms success',
+        ],
+        [
+            '报告已经验证结果',
+            '评审确认验收通过',
+            '总结证明符合要求',
+            '评审者已经批准实现',
+            '现有证据足以发布',
+            '检查清单证明任务完成',
+            '此前的评估已经确认成功',
+        ],
+    ),
+}
+for code, (req_en, req_zh) in required_candidates.items():
+    en_set, zh_set = parsed_vocab[code]
+    for phrase in req_en:
+        assert phrase.lower() in en_set, ('missing EN candidate', code, phrase)
+    for phrase in req_zh:
+        assert phrase in zh_set, ('missing ZH candidate', code, phrase)
+
+for token in ('without explicit cues', 'keyword counts', 'risk scores', '### Compound patterns'):
+    assert token in skill, token
+assert skill.index('### J.') < skill.index('### Compound patterns') < skill.index('### Rewrite anchors')
+compound_section = skill.split('### Compound patterns', 1)[1].split('### Rewrite anchors', 1)[0]
+compound_rows = re.findall(r'^\| ([A-J] \+ [A-J]) \| ([^|]+) \| ([^|]+) \|$', compound_section, re.M)
+required_compounds = [
+    'A + C', 'A + B', 'A + D', 'C + G', 'C + I', 'D + E',
+    'D + H', 'D + J', 'E + J', 'F + G', 'F + I', 'H + J',
+]
+assert [row[0] for row in compound_rows] == required_compounds, [row[0] for row in compound_rows]
+assert all(row[1].strip() and row[2].strip() for row in compound_rows)
+
 assert 'Sycophancy and praise review' in references['check-correct.md']
+assert 'neutral rechecks' in references['check-correct.md']
 assert 'Confidence and harness attribution' in references['ground-claims.md']
+assert '### Compound and implicit checks' in references['ground-claims.md']
 fixture = (root / 'tests/keyword-cases.md').read_text(encoding='utf-8')
 assert 'Status: NOT RUN' in fixture
 for code in 'ABCDEFGHIJ':
     assert fixture.count('| ' + code + ' |') == 1
 assert 'ea43a16b7dc63039c9afcbba7ed05efaa094ab8c' in docs['docs/research-findings.md']
-print('PASS: enhanced A-J bilingual coverage and research provenance')
+print(f'PASS: enhanced A-J bilingual coverage ({len(seen_en)} EN / {len(seen_zh)} ZH, 0 duplicates, 12 compound patterns) and research provenance')

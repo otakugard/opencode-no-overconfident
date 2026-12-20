@@ -58,3 +58,5 @@ The first five rows are the audit correction signals. Treat each row as a sample
 - Compare the old answer and new evidence before conceding a challenge. Preserve a supported earlier conclusion when the user repeats an objection without new facts.
 - Review `You're absolutely right` / `你说得完全对` only when it endorses a relevant claim. Review `Brilliant question` / `这个问题问得太好了` as potential unearned praise, not automatic factual error.
 - Do not delete a justified apology, correction, praise, or verified success merely to reduce cue counts.
+- Separate neutral rechecks, repeated pressure without new evidence, and corrections backed by new evidence before revising a conclusion.
+- When praise accompanies factual endorsement (A + B), agreement accompanies reversal (A + C), or apology accompanies a completion claim (A + D), verify each claim and actual effect independently.

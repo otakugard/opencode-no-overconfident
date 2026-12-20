@@ -51,6 +51,15 @@ Use this procedure for evidence checks, not word bans. It does not identify a mo
 
 True test success and explicitly authorized actions remain valid even when these words appear. Community reports establish reported incidents, not population-level performance.
 
+### Compound and implicit checks
+
+- Inspect the target sentence, adjacent statements, and conversation history to identify the actual claim and subject.
+- Give priority when related cues from categories A-J appear together. Classify every compound pattern under categories A-J.
+- Apply semantic review conditions when a material claim lacks any listed cue.
+- Review apologies, uncertainty expressions, and contrastive statements when they support an unfounded claim or wrong action.
+- Keep valid uncertainty, factual negation, quotations, justified certainty, and valid corrections.
+- Do not treat keyword counts as proof. Do not add numerical risk scores, runtime detectors, or interception mechanisms.
+
 ## Related references
 
 - `check-correct.md`: `## Failure behaviors`, `## Bilingual cues (EN / ZH)`, `## Rewrite anchors`.
