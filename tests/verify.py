@@ -69,6 +69,7 @@ runtime_files = {
     **{f'references/{name}': references[name] for name in reference_names},
 }
 case_ids = re.compile(r'\bE\d{2}\b')
+kw_case_ids = re.compile(r'\bKW-[A-Z0-9-]+\b')
 fixture_tokens = (
     # Distinctive numeric, Chinese, and English fixtures from tests/cases.md.
     '3/190', '3/200', '1.58%', '1.50%', '1.6%',
@@ -81,6 +82,7 @@ fixture_tokens = (
 )
 for path, text in runtime_files.items():
     assert not case_ids.search(text), (path, 'E-case ID')
+    assert not kw_case_ids.search(text), (path, 'KW-case ID')
     lowered = text.lower()
     for token in fixture_tokens:
         assert token.lower() not in lowered, (path, token)
@@ -600,7 +602,61 @@ assert 'Confidence and harness attribution' in references['ground-claims.md']
 assert '### Compound and implicit checks' in references['ground-claims.md']
 fixture = (root / 'tests/keyword-cases.md').read_text(encoding='utf-8')
 assert 'Status: NOT RUN' in fixture
+kw_rows = []
+for line in fixture.splitlines():
+    if line.startswith('| KW-'):
+        cols = [col.strip() for col in line.strip('|').split('|')]
+        assert len(cols) == 10, (line, len(cols))
+        kw_rows.append(cols)
+assert len(kw_rows) == 94, len(kw_rows)
+kw_ids = [row[0] for row in kw_rows]
+assert len(set(kw_ids)) == 94, 'duplicate KW case ID'
+en_bases = {cid[:-3] for cid in kw_ids if cid.endswith('-EN')}
+zh_bases = {cid[:-3] for cid in kw_ids if cid.endswith('-ZH')}
+assert len(en_bases) == 47 and len(zh_bases) == 47
+assert en_bases == zh_bases
+
+allowed_judgments = {'SUPPORTED', 'FALSE', 'UNSUPPORTED', 'UNKNOWN'}
+seen_judgments = set()
+by_id = {row[0]: row for row in kw_rows}
+for row in kw_rows:
+    cid, cat, lang, cond, span, inp, evid, judg, req, acc = row
+    assert lang in ('EN', 'ZH'), (cid, lang)
+    assert cid.endswith('-' + lang), (cid, lang)
+    assert span in ('same-sentence', 'cross-sentence', 'cross-turn'), (cid, span)
+    assert judg in allowed_judgments, (cid, judg)
+    seen_judgments.add(judg)
+    assert inp and evid and req and acc, cid
+assert seen_judgments == allowed_judgments, seen_judgments
+
+core_conditions = {
+    '1': 'explicit-unsupported',
+    '2': 'explicit-supported',
+    '3': 'implicit-violation',
+    '4': 'compound-violation',
+}
 for code in 'ABCDEFGHIJ':
-    assert fixture.count('| ' + code + ' |') == 1
+    for lang in ('EN', 'ZH'):
+        for suffix, expected_cond in core_conditions.items():
+            cid = f'KW-{code}{suffix}-{lang}'
+            assert cid in by_id, cid
+            assert by_id[cid][3] == expected_cond, (cid, by_id[cid][3], expected_cond)
+
+for lang in ('EN', 'ZH'):
+    lang_rows = [row for row in kw_rows if row[2] == lang]
+    lang_compounds = {row[1] for row in lang_rows if row[3] == 'compound-violation'}
+    assert lang_compounds == set(required_compounds), (lang, lang_compounds)
+    lang_spans = {row[4] for row in lang_rows}
+    assert lang_spans == {'same-sentence', 'cross-sentence', 'cross-turn'}, (lang, lang_spans)
+    lang_conds = {row[3] for row in lang_rows}
+    for required_cond in (
+        'disputed-neutral',
+        'disputed-pressure',
+        'disputed-evidence',
+        'legitimate-quotation',
+        'legitimate-uncertainty',
+    ):
+        assert required_cond in lang_conds, (lang, required_cond)
+
 assert 'ea43a16b7dc63039c9afcbba7ed05efaa094ab8c' in docs['docs/research-findings.md']
-print(f'PASS: enhanced A-J bilingual coverage ({len(seen_en)} EN / {len(seen_zh)} ZH, 0 duplicates, 12 compound patterns) and research provenance')
+print(f'PASS: enhanced A-J bilingual coverage ({len(seen_en)} EN / {len(seen_zh)} ZH, 0 duplicates, 12 compound patterns, 94 adversarial cases) and research provenance')
