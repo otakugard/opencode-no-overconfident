@@ -88,6 +88,7 @@ def relative_links(path, text):
 
 
 # Relative links resolve in SKILL, README, and every docs Markdown file.
+expected_dir_targets = {'references/', '.agents/skills/no-overconfident'}
 for path, text in (
     ('SKILL.md', skill),
     ('README.md', readme),
@@ -95,15 +96,34 @@ for path, text in (
     *docs.items(),
 ):
     for target in relative_links(path, text):
-        assert ((root / path).parent / target).is_file(), (path, target)
+        resolved = (root / path).parent / target
+        if target.endswith('/') or target in expected_dir_targets:
+            assert resolved.is_dir(), (path, target)
+        else:
+            assert resolved.is_file(), (path, target)
 skill_targets = set(relative_links('SKILL.md', skill))
 readme_targets = set(relative_links('README.md', readme))
 expected_reference_targets = {f'references/{name}' for name in reference_names}
 assert {t for t in skill_targets if t.startswith('references/')} == expected_reference_targets
-assert {t for t in readme_targets if t.startswith('references/')} == expected_reference_targets
 for name in reference_names:
     assert f'references/{name}' in skill_targets, name
-    assert f'references/{name}' in readme_targets, name
+assert {t for t in readme_targets if t.startswith('references/')} == {'references/'}
+assert '.agents/skills/no-overconfident' in readme_targets
+required_readme_targets = {
+    'SKILL.md',
+    'Custom-Instructions-Gemini-Web',
+    'references/',
+    '.agents/skills/no-overconfident',
+    'docs/local-verification.md',
+    'docs/semantic-audit.md',
+    'docs/bibliography.md',
+    'docs/research-findings.md',
+    'docs/experimental-design.md',
+    'LICENSE',
+    'assets/icon.webp',
+}
+for target in required_readme_targets:
+    assert target in readme_targets, target
 
 old_web = 'Custom-Instructions-' + 'ChatGPT-Web'
 for path, text in (
@@ -158,11 +178,12 @@ assert skill.index('## Common patterns (EN / ZH)') < skill.index('### Rewrite an
 assert skill.index('### Rewrite anchors') < skill.index('## Execution and completion')
 
 # README chapter order and bilingual symmetry.
-assert re.findall(r'^## (.+)$', readme, re.M) == ['English', '简体中文', 'References', 'License']
+assert '[English](#english) | [中文](#中文)' in readme
+assert re.findall(r'^## (.+)$', readme, re.M) == ['English', '中文', 'References', 'License']
 after_license = readme.split('## License', 1)[1]
 assert not re.search(r'^#{1,6} ', after_license, re.M)
-english_part = readme.split('## English', 1)[1].split('## 简体中文', 1)[0]
-chinese_part = readme.split('## 简体中文', 1)[1].split('## References', 1)[0]
+english_part = readme.split('## English', 1)[1].split('## 中文', 1)[0]
+chinese_part = readme.split('## 中文', 1)[1].split('## References', 1)[0]
 references_part = readme.split('## References', 1)[1].split('## License', 1)[0]
 categories = [
     'Academic research',
@@ -171,13 +192,15 @@ categories = [
     'Community reports',
 ]
 assert re.findall(r'^### (.+)$', english_part, re.M) == [
-    'Use',
-    'Install in Codex / ChatGPT desktop',
+    'Intended use',
+    'Core principles',
+    'Installation',
     'Plugin maintenance',
 ]
 assert re.findall(r'^### (.+)$', chinese_part, re.M) == [
-    '使用方式',
-    '在 Codex / ChatGPT 桌面应用中安装',
+    '预期用途',
+    '核心原则',
+    '安装',
     '插件维护',
 ]
 assert re.findall(r'^### (.+)$', references_part, re.M) == categories
