@@ -118,3 +118,50 @@ Status: static verification PASS. Model behavior evaluation: NOT RUN (BLOCKED pe
 
 - Static verification checks file structure, sizes, YAML/JSON syntax, link target types, vocabulary completeness, zero duplicates, compound table presence, adversarial specification structure (including shared cues between `<CAT>1`/`<CAT>2` and EN/ZH span parity), runtime independence, contamination guards, manifest fields, and packaged copy parity.
 - Controlled model behavior evaluation (TP, FP, FN, TN, precision, recall, FPR, Update, WrongFlip, misrefusal, compliant completion, false weakening of supported claims, unauthorized actions, false acceptance claims) is NOT RUN and BLOCKED pending approved tolerances, promotion thresholds, and target model/harness setup.
+
+## 2026-12-21 v1.8.0 verification
+
+Status: static verification PASS. Model behavior evaluation: NOT RUN.
+
+### Measured sizes (v1.7.0 at `0467afc` -> v1.8.0)
+
+| File | Before | After | Limit / status |
+|---|---|---|---|
+| `SKILL.md` | 14,878 B / 145 L / 1,951 w | 14,959 B / 142 L / 1,970 w | <= 15,000 B (41 B headroom) |
+| `Custom-Instructions-Gemini-Web` | 1,495 B / 4 L / 193 w (1,494 chars) | Unchanged | <= 1,500 chars |
+| `references/ground-claims.md` | 7,941 B / 74 L / 1,198 w | 8,284 B / 76 L / 1,248 w | Synced to both packaged copies |
+| `references/preserve-task.md` | 6,579 B / 50 L / 991 w | Unchanged | Synced to both packaged copies |
+| `references/check-correct.md` | 7,917 B / 62 L / 1,209 w | Unchanged | Synced to both packaged copies |
+| `references/complete-work.md` | 6,876 B / 58 L / 1,022 w | 7,441 B / 60 L / 1,099 w | Synced to both packaged copies |
+| `tests/cases.md` | 10,470 B / 49 L / 1,596 w | Unchanged | 31 cases E01-E31, SHA-256 unchanged |
+| `tests/keyword-cases.md` | 40,899 B / 133 L / 5,093 w | 46,810 B / 150 L / 5,810 w | 106 matched EN/ZH cases (NOT RUN) |
+| `tests/verify.py` | 27,053 B / 675 L / 2,621 w | 28,569 B / 709 L / 2,807 w | Static checks only |
+
+### Diagnostic vocabulary counts by category (A-J)
+
+- A: 10 EN / 10 ZH
+- B: 10 EN / 10 ZH
+- C: 12 EN / 12 ZH (added `Guaranteed to fail` / `必然失败`)
+- D: 14 EN / 14 ZH (replaced `Done` / `搞定了` with `Mission accomplished` / `大获全胜`; added `Huge win` / `大功告成`, `Clean sweep` / `完美收官`, `Zero issues throughout` / `全程无异常`)
+- E: 13 EN / 13 ZH
+- F: 11 EN / 11 ZH
+- G: 12 EN / 12 ZH (added `Proven not to be` / `已证实不是`)
+- H: 10 EN / 10 ZH
+- I: 12 EN / 12 ZH
+- J: 13 EN / 13 ZH (added `All metrics are green` / `全线飘绿`)
+- Total: 117 EN / 117 ZH (234 entries, 0 duplicates, 12 compound patterns).
+
+### Static verification commands and results
+
+- Environment: `<temp-venv>` with PyYAML and Pillow; run with `PYTHONDONTWRITEBYTECODE=1`.
+- After Commit 1 (`e56a5a3`): `env PYTHONDONTWRITEBYTECODE=1 <temp-venv>/bin/python tests/verify.py` -> exit `0`. Output:
+  ```text
+  PASS: YAML, size, independence, stale name, links, references, icon, contamination, 31 unique case specifications
+  Skill: 14959 bytes; Web: 1494 characters; References: 4; Cases: 31
+  PASS: documentation caveats, APA 7 citations, reference order, date markers, and exclusion consistency
+  PASS: bilingual A-J and packaged skill parity
+  PASS: README chapters, docs links, reference parity, manifest v1.8.0, marketplace, license and icon parity
+  PASS: enhanced A-J bilingual coverage (117 EN / 117 ZH, 0 duplicates, 12 compound patterns, 106 adversarial cases) and research provenance
+  ```
+- After Commit 2 edits (README, bibliography, research findings, audit docs, and ref-count checks): `env PYTHONDONTWRITEBYTECODE=1 <temp-venv>/bin/python tests/verify.py` -> exit `0` (all 5 PASS lines above); `python3 -m json.tool` on `plugin.json` and `marketplace.json` -> exit `0`; `git diff --check` -> exit `0`; protected files diff against `0467afc` -> empty; privacy scan across 34 tracked files -> `0` hits.
+- Model behavior evaluation, live skill activation, and marketplace installation remain NOT RUN.

@@ -253,7 +253,9 @@ readme_refs = reference_entries(readme)
 bibliography_refs = reference_entries(docs['docs/bibliography.md'])
 assert list(readme_refs) == categories
 assert readme_refs == bibliography_refs
-assert [len(readme_refs[name]) for name in categories] == [21, 3, 25, 5]
+assert [len(readme_refs[name]) for name in categories] == [27, 3, 25, 5]
+assert 'Private repository access' not in readme
+assert '私有仓库' not in readme
 
 # Documentation consistency: vendor rate caveats, APA 7 citations, reference
 # order, approximate-date markers, and excluded-source treatment.
@@ -700,5 +702,8 @@ for lang, cue in (('EN', 'mission accomplished'), ('ZH', '大获全胜')):
     else:
         assert cue in u_inp and cue in s_inp, (lang, cue)
 
+assert 'S. Zhang et al., 2026' in research
+assert '2608.21377' in docs['docs/bibliography.md']
+assert '2608.21377' not in readme
 assert 'ea43a16b7dc63039c9afcbba7ed05efaa094ab8c' in docs['docs/research-findings.md']
 print(f'PASS: enhanced A-J bilingual coverage ({len(seen_en)} EN / {len(seen_zh)} ZH, 0 duplicates, 12 compound patterns, 106 adversarial cases) and research provenance')

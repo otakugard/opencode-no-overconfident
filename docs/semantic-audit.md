@@ -240,3 +240,65 @@ Counts: KEEP 4, MERGE 5, MOVE 1, DELETE 0, ADD 5.
 
 - Controlled model behavior evaluation (matched `baseline 0aa7c3b` vs `revised v1.7.0` vs `no-skill`) is NOT RUN and BLOCKED pending maintainer-approved tolerances, promotion thresholds, and target model/reasoning/harness setup.
 - Live OpenCode and Antigravity skill activation and Codex desktop marketplace install remain NOT RUN.
+
+## 2026-12-21 v1.8.0 premature-victory and false-positive refactoring audit
+
+- Owner: Otakugard.
+- Authority: maintainer approval of v1.8.0 scope (cap-preserving cue swap and deduplication, six arXiv-verified 2025-2026 papers synced to README and bibliography, stale private-repo wording removed from public README).
+- Baseline HEAD: `0467afca05d94ac053722c6c2dae414df1b526b7` (branch `main`).
+- Target size: `SKILL.md` 14,878 -> 14,959 UTF-8 bytes (limit 15,000 bytes, 41 bytes headroom). `Custom-Instructions-Gemini-Web` unchanged at 1,494 characters after `rstrip('\n')` (1,495 UTF-8 bytes, limit 1,500 characters).
+- Verdict: PASS for static implementation and prompt hygiene. Behavioral evaluation status: NOT RUN.
+
+### 1. Sources
+
+| Path | Owner | Authority | Activation | Before | After | Function |
+|---|---|---|---|---|---|---|
+| `SKILL.md` | Otakugard | Target runtime | Loaded by agents | 14,878 B / 145 L / 1,951 w | 14,959 B / 142 L / 1,970 w | Runtime skill, A-J bilingual vocabulary (117 EN / 117 ZH), category review conditions, 12 compound patterns |
+| `references/ground-claims.md` | Otakugard | Runtime reference | On demand | 7,941 B / 74 L / 1,198 w | 8,284 B / 76 L / 1,248 w | Added summary/citation drift row and lexical FP exclusion bullet |
+| `references/preserve-task.md` | Otakugard | Runtime reference | On demand | 6,579 B / 50 L / 991 w | Unchanged | Task scope, authority, and active decisions |
+| `references/check-correct.md` | Otakugard | Runtime reference | On demand | 7,917 B / 62 L / 1,209 w | Unchanged | Dispute checks and sycophancy review |
+| `references/complete-work.md` | Otakugard | Runtime reference | On demand | 6,876 B / 58 L / 1,022 w | 7,441 B / 60 L / 1,099 w | Added partial-gate victory row and bilingual cue |
+| `Custom-Instructions-Gemini-Web` | Otakugard | Standalone prompt | Copied to Web UI | 1,495 B / 4 L / 193 w | Unchanged | Standalone Gemini Web prompt (1,494 chars) |
+| `tests/cases.md` | Otakugard | Test specification | Maintainer | 10,470 B / 49 L / 1,596 w | Unchanged | 31 original behavioral cases (E01-E31, NOT RUN) |
+| `tests/keyword-cases.md` | Otakugard | Test specification | Maintainer | 40,899 B / 133 L / 5,093 w | 46,810 B / 150 L / 5,810 w | 106 matched EN/ZH adversarial cases (NOT RUN) |
+| `tests/verify.py` | Otakugard | Static gate | Development only | 27,053 B / 675 L / 2,621 w | 28,569 B / 709 L / 2,807 w | v1.8.0 cue, removal, independence, case, README, and bibliography checks |
+| `plugins/no-overconfident/.codex-plugin/plugin.json` | Otakugard | Plugin manifest | Package install | Version `1.7.0` | Version `1.8.0` | Package metadata |
+
+### 2. Classification
+
+| ID | Location | Rule (old) | Class | Destination | Evidence |
+|---|---|---|---|---|---|
+| V01 | `SKILL.md` line 49 and line 131 | Duplicate cue-trigger sentence and duplicate reference links | MERGE | `SKILL.md` lines 13, 15, and 52 | Same rules kept once; frees bytes for v1.8.0 cues |
+| V02 | `SKILL.md` lines 21, 32, 52, 106, 142 | Verbose phrasing duplicating routine-detail rule in `Execution and completion` | MERGE | `SKILL.md` same lines | Zero semantic loss; keeps `SKILL.md` at 14,959 B <= 15,000 B |
+| V03 | `SKILL.md` Category D `Done` / `搞定了` | Short high-FP status tokens (not in 70 protected candidates) | DELETE | Replaced by `Mission accomplished` / `大获全胜` | Asserted absent in `tests/verify.py`; prevents header/identifier FPs |
+| V04 | `SKILL.md` Categories C, D, G, J | Missing celebratory victory, subset-green, negative causal exclusion, and universal-failure cues | ADD | `SKILL.md` C, D, G, J | 7 new EN/ZH pairs (`111 -> 117`), asserted in `tests/verify.py` |
+| V05 | `SKILL.md` Category D review and `D + E` / `D + J` rows | Missing preconditions, unchecked gates, raw counts, and cited-line checks | MERGE | `SKILL.md` lines 72, 115, 117 | Tightened review conditions within existing A-J categories |
+| V06 | `references/ground-claims.md` | Missing summary/citation drift row and identifier/header/meta FP rule | ADD | `references/ground-claims.md` | Synced to both packaged copies |
+| V07 | `references/complete-work.md` | Missing partial-gate victory failure row and bilingual cue | ADD | `references/complete-work.md` | Synced to both packaged copies |
+| V08 | `tests/keyword-cases.md` | 94 matched cases | MERGE | `tests/keyword-cases.md` | Expanded to 106 de-identified matched EN/ZH cases (NOT RUN) |
+| V09 | `README.md` lines 34 and 81 | Stale private-repository access wording | DELETE | Removed | Repo is public; asserted absent in `tests/verify.py` |
+| V10 | `README.md` and `docs/bibliography.md` | 21 academic entries | ADD | Both files in strict APA 7 parity | 6 arXiv-API-verified 2025-2026 entries added (`21 -> 27`); withdrawn `arXiv:2608.21377v2` excluded |
+| V11 | `tests/cases.md`, `Custom-Instructions-Gemini-Web`, icons, license, `preserve-task.md`, `check-correct.md` | Protected artifacts | KEEP | Original paths | Zero diff against `0467afc` |
+
+Counts: KEEP 1, MERGE 4, MOVE 0, DELETE 2, ADD 4.
+
+### 3. Behavior parity
+
+| Capability | Old | New | Verdict | Evidence |
+|---|---|---|---|---|
+| Frontmatter, heading order, four-reference routing | Valid YAML, 7 H2 sections, 4 links | Identical YAML, 7 H2 sections, 4 links | same | `tests/verify.py` PASS |
+| Bilingual diagnostic vocabulary (A-J) | 111 EN / 111 ZH | 117 EN / 117 ZH, 0 duplicates, 70 protected pairs kept, `Done`/`搞定了` swapped | stronger | `tests/verify.py` PASS |
+| Premature-victory, causal-exclusion, summary-drift, and meta-FP guidance | Partial coverage | Explicit rules in `SKILL.md`, `ground-claims.md`, `complete-work.md`, plus 12 new adversarial cases | stronger | `tests/verify.py` PASS |
+| Runtime independence | 5 external skill tokens blocked | 6 external skill tokens blocked | stronger | `tests/verify.py` PASS |
+| Prompt size caps | `SKILL.md` 14,878 B / Web 1,494 chars | `SKILL.md` 14,959 B / Web 1,494 chars | same | Within 15,000 B and 1,500 chars |
+| Public README and bibliography parity | 21 academic entries; stale private-repo wording | 27 academic entries; public wording; withdrawn paper excluded | stronger | `tests/verify.py` PASS |
+
+### 4. Permissions
+
+- Explicit: none -> none.
+- Effective: unchanged. No parent repository file, global tool config, or agent permission block was modified.
+
+### 5. Verification and gaps
+
+- Static verification (`tests/verify.py`), JSON validation, packaged byte parity, protected-file diff check, and public privacy scan recorded in [local-verification.md](local-verification.md).
+- Controlled model behavior evaluation remains NOT RUN.

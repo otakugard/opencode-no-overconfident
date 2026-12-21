@@ -31,7 +31,7 @@ Read revised instructions aloud. The maintainer makes the final wording decision
 git clone https://github.com/otakugard/opencode-no-overconfident.git ~/.config/opencode/skills/no-overconfident
 ```
 
-For project installation, use `.opencode/skills/no-overconfident`. Private repository access requires GitHub authentication.
+For project installation, use `.opencode/skills/no-overconfident`.
 
 **Antigravity**
 
@@ -78,7 +78,7 @@ Agent 指令见 [SKILL.md](SKILL.md) 及其[参考文件](references/)。
 
 **OpenCode**
 
-将仓库克隆至 `~/.config/opencode/skills/no-overconfident`，或项目的 `.opencode/skills/no-overconfident`。私有仓库需要 GitHub 访问权限。
+将仓库克隆至 `~/.config/opencode/skills/no-overconfident`，或项目的 `.opencode/skills/no-overconfident`。
 
 **Antigravity**
 
@@ -113,6 +113,7 @@ Agent 指令见 [SKILL.md](SKILL.md) 及其[参考文件](references/)。
 - Bo, J. Y., Kazemitabaar, M., Deng, M., Inzlicht, M., & Anderson, A. (2026). Invisible saboteurs: Sycophantic LLMs mislead novices in problem-solving tasks. In *Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems* (pp. 1–31). Association for Computing Machinery. https://doi.org/10.1145/3772318.3791365
 - Cim, M., Topcu, B., & Kandemir, M. T. (2026). *Termination lag: Coding agents solve early but stop late* [Preprint]. arXiv. https://arxiv.org/abs/2611.14960
 - ffrench-Constant, M., Yang, D., Huang, X., & Kapoor, S. (2026). *ConfidenceBench: Evaluating confidence calibration in large language models* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2607.20526
+- Gabor, J., Lynch, J., & Rosenfeld, J. (2025). *EvilGenie: A reward hacking benchmark* [Preprint]. arXiv. https://arxiv.org/abs/2511.21654
 - Hong, J., Byun, G., Kim, S., & Shu, K. (2025). Measuring sycophancy of language models in multi-turn dialogues. In C. Christodoulopoulos, T. Chakraborty, C. Rose, & V. Peng (Eds.), *Findings of the Association for Computational Linguistics: EMNLP 2025* (pp. 2239–2259). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-emnlp.121
 - Huang, H., & Zhang, T. (2026). *Anatomy of LLM sycophancy: What a flip rate hides* [Preprint]. arXiv. https://arxiv.org/abs/2610.06522
 - Ibrahim, L., Hafner, F. S., & Rocher, L. (2026). Training language models to be warm can reduce accuracy and increase sycophancy. *Nature, 652*(8112), 1159–1165. https://doi.org/10.1038/s41586-026-10410-0
@@ -123,12 +124,17 @@ Agent 指令见 [SKILL.md](SKILL.md) 及其[参考文件](references/)。
 - Liu, X., Zhang, Y. E., Kasprova, V., Rabbani, P., Zahraei, P. S., Zhang, T., Ebrahimpour-Boroojeny, A., & Chandrasekaran, V. (2026a). *AgentAbstain: Do LLM agents know when not to act?* [Preprint]. arXiv. https://arxiv.org/abs/2607.10059
 - Liu, X., Yang, X., Li, Z., Li, P., & He, R. (2026b). AgentHallu: Benchmarking automated hallucination attribution of LLM-based agents. In H.-Y. Lee, S. Dev, J. J. Li, & D. Elliott (Eds.), *Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing* (pp. 21290–21315). Association for Computational Linguistics. https://doi.org/10.18653/2026.emnlp-main.925
 - Luo, H., Wen, B., & Wang, L. L. (2026). Agentic abstention: Do agents know when to stop instead of act? In *Advances in Neural Information Processing Systems 39* (NeurIPS 2026). https://doi.org/10.48550/arXiv.2606.28733
+- Park, H., & Choi, B. (2026). *When do agent loops mistake stagnation for progress? Self-evaluation bias and externally grounded verification in long-running autonomous LLM agent loops* [Preprint]. arXiv. https://arxiv.org/abs/2607.25152
 - Soni, H. (2026). *ToolFailBench: Diagnosing tool-use failures in LLM agents* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2607.04686
+- Tang, N., Chen, C., Xu, G., Shi, Y., Huang, Y., McMillan, C., Dong, T., & Li, T. J.-J. (2026). *How coding agents fail their users: A large-scale analysis of developer-agent misalignment in 20,574 real-world sessions* [Preprint]. arXiv. https://arxiv.org/abs/2605.29442
+- Xu, G., Zhang, R., Wu, X., & Chen, H. (2026). *What coding agents leave unsaid: Measuring task-state gaps between execution and reports* [Preprint]. arXiv. https://arxiv.org/abs/2610.20003
 - Xuan, W., Zeng, Q., Qi, H., Xiao, Y., Wang, J., & Yokoya, N. (2026). *The confidence dichotomy: Analyzing and mitigating miscalibration in tool-use agents* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2601.07264
 - Yang, G., Hosseinmardi, H., Liu, F., & Ghasemian, A. (2026). *Beyond the sycophancy score: How task, model, and pressure shape LLM yielding* [Preprint]. arXiv. https://arxiv.org/abs/2610.08840
 - Zhang, H., Chew, A., Soe, R., Taha, A., Li, R., Shah, A., & Chaudhary, M. (2026). Stubborn or sycophantic? Auditing what sycophancy evaluations measure. In *NeurIPS 2026 Workshop on AI Evaluation (TAE)*. https://ahmedtaha.io/publications/stubborn-or-sycophantic/
 - Zhang, J., Xiong, C., & Wu, C.-S. (2026). *Agentic confidence calibration* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2601.15778
+- Zhang, S., Dong, Z., Li, X., Ji, T., & Yang, C. (2026). *When local progress misleads: Reachability judgment and premature completion in tool-calling language models* [Preprint]. arXiv. https://arxiv.org/abs/2612.17897
 - Zhang, W., Sun, Y., Huang, P., Pu, J., Lin, H., & Song, D. (2025). *MIRAGE-Bench: LLM agent is hallucinating and where to find them* [Preprint]. arXiv. https://arxiv.org/abs/2507.21017
+- Zhao, B., Srikanth, D., Wu, Y., & Jiang, Z. (2026). *SpecBench: Measuring reward hacking in long-horizon coding agents* [Preprint]. arXiv. https://arxiv.org/abs/2605.21384
 
 ### Historical methods and background
 

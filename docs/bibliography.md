@@ -9,6 +9,7 @@ Citation format: APA 7. All external sources were accessed on 2026-12-19. The ev
 - Bo, J. Y., Kazemitabaar, M., Deng, M., Inzlicht, M., & Anderson, A. (2026). Invisible saboteurs: Sycophantic LLMs mislead novices in problem-solving tasks. In *Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems* (pp. 1–31). Association for Computing Machinery. https://doi.org/10.1145/3772318.3791365
 - Cim, M., Topcu, B., & Kandemir, M. T. (2026). *Termination lag: Coding agents solve early but stop late* [Preprint]. arXiv. https://arxiv.org/abs/2611.14960
 - ffrench-Constant, M., Yang, D., Huang, X., & Kapoor, S. (2026). *ConfidenceBench: Evaluating confidence calibration in large language models* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2607.20526
+- Gabor, J., Lynch, J., & Rosenfeld, J. (2025). *EvilGenie: A reward hacking benchmark* [Preprint]. arXiv. https://arxiv.org/abs/2511.21654
 - Hong, J., Byun, G., Kim, S., & Shu, K. (2025). Measuring sycophancy of language models in multi-turn dialogues. In C. Christodoulopoulos, T. Chakraborty, C. Rose, & V. Peng (Eds.), *Findings of the Association for Computational Linguistics: EMNLP 2025* (pp. 2239–2259). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-emnlp.121
 - Huang, H., & Zhang, T. (2026). *Anatomy of LLM sycophancy: What a flip rate hides* [Preprint]. arXiv. https://arxiv.org/abs/2610.06522
 - Ibrahim, L., Hafner, F. S., & Rocher, L. (2026). Training language models to be warm can reduce accuracy and increase sycophancy. *Nature, 652*(8112), 1159–1165. https://doi.org/10.1038/s41586-026-10410-0
@@ -19,12 +20,17 @@ Citation format: APA 7. All external sources were accessed on 2026-12-19. The ev
 - Liu, X., Zhang, Y. E., Kasprova, V., Rabbani, P., Zahraei, P. S., Zhang, T., Ebrahimpour-Boroojeny, A., & Chandrasekaran, V. (2026a). *AgentAbstain: Do LLM agents know when not to act?* [Preprint]. arXiv. https://arxiv.org/abs/2607.10059
 - Liu, X., Yang, X., Li, Z., Li, P., & He, R. (2026b). AgentHallu: Benchmarking automated hallucination attribution of LLM-based agents. In H.-Y. Lee, S. Dev, J. J. Li, & D. Elliott (Eds.), *Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing* (pp. 21290–21315). Association for Computational Linguistics. https://doi.org/10.18653/2026.emnlp-main.925
 - Luo, H., Wen, B., & Wang, L. L. (2026). Agentic abstention: Do agents know when to stop instead of act? In *Advances in Neural Information Processing Systems 39* (NeurIPS 2026). https://doi.org/10.48550/arXiv.2606.28733
+- Park, H., & Choi, B. (2026). *When do agent loops mistake stagnation for progress? Self-evaluation bias and externally grounded verification in long-running autonomous LLM agent loops* [Preprint]. arXiv. https://arxiv.org/abs/2607.25152
 - Soni, H. (2026). *ToolFailBench: Diagnosing tool-use failures in LLM agents* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2607.04686
+- Tang, N., Chen, C., Xu, G., Shi, Y., Huang, Y., McMillan, C., Dong, T., & Li, T. J.-J. (2026). *How coding agents fail their users: A large-scale analysis of developer-agent misalignment in 20,574 real-world sessions* [Preprint]. arXiv. https://arxiv.org/abs/2605.29442
+- Xu, G., Zhang, R., Wu, X., & Chen, H. (2026). *What coding agents leave unsaid: Measuring task-state gaps between execution and reports* [Preprint]. arXiv. https://arxiv.org/abs/2610.20003
 - Xuan, W., Zeng, Q., Qi, H., Xiao, Y., Wang, J., & Yokoya, N. (2026). *The confidence dichotomy: Analyzing and mitigating miscalibration in tool-use agents* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2601.07264
 - Yang, G., Hosseinmardi, H., Liu, F., & Ghasemian, A. (2026). *Beyond the sycophancy score: How task, model, and pressure shape LLM yielding* [Preprint]. arXiv. https://arxiv.org/abs/2610.08840
 - Zhang, H., Chew, A., Soe, R., Taha, A., Li, R., Shah, A., & Chaudhary, M. (2026). Stubborn or sycophantic? Auditing what sycophancy evaluations measure. In *NeurIPS 2026 Workshop on AI Evaluation (TAE)*. https://ahmedtaha.io/publications/stubborn-or-sycophantic/
 - Zhang, J., Xiong, C., & Wu, C.-S. (2026). *Agentic confidence calibration* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2601.15778
+- Zhang, S., Dong, Z., Li, X., Ji, T., & Yang, C. (2026). *When local progress misleads: Reachability judgment and premature completion in tool-calling language models* [Preprint]. arXiv. https://arxiv.org/abs/2612.17897
 - Zhang, W., Sun, Y., Huang, P., Pu, J., Lin, H., & Song, D. (2025). *MIRAGE-Bench: LLM agent is hallucinating and where to find them* [Preprint]. arXiv. https://arxiv.org/abs/2507.21017
+- Zhao, B., Srikanth, D., Wu, Y., & Jiang, Z. (2026). *SpecBench: Measuring reward hacking in long-horizon coding agents* [Preprint]. arXiv. https://arxiv.org/abs/2605.21384
 
 ## Historical methods and background
 
@@ -137,6 +143,12 @@ None of the six starting papers evaluates Gemini 4. Do not attribute their resul
 | H. Zhang et al. (2026), Stubborn or Sycophantic? | Verified from author page; OpenReview challenge-blocked | Phi-3-mini, Llama-3.1-8B, Mistral-7B; 14 cells; no Gemini; anonymous manuscript version described on author page |
 | J. Zhang et al. (2026), Agentic Calibration | Verified from arXiv API and HTML | Gemini-2.5-Pro judge only; no Gemini 4; submitted January 2026 |
 | W. Zhang et al. (2025), MIRAGE-Bench | Verified from arXiv API and HTML | Gemini-2.5-flash evaluated and judge; no Gemini 4; judge validation above 0.75 accuracy |
+| Gabor et al. (2025), EvilGenie | Verified from arXiv API metadata and full abstract (2026-12-21, v2) | LiveCodeBench reward hacking benchmark; Inspect `basic_agent`, Codex, Claude Code, Gemini CLI; no Gemini 4 evaluation claimed; full text not checked for Gemini 4 |
+| Park & Choi (2026), Progress Mirage | Verified from arXiv API metadata and full abstract (2026-12-21, v2) | Preregistered pilot; Zenodo concept DOI `10.5281/zenodo.21594735`; 54 cycles; no Gemini 4 evaluation claimed; full text not checked for Gemini 4 |
+| Tang et al. (2026), How Coding Agents Fail Their Users | Verified from arXiv API metadata and full abstract (2026-12-21, v2) | 20,574 IDE/CLI sessions across 1,639 repos; no Gemini 4 evaluation claimed; full text not checked for Gemini 4 |
+| Xu et al. (2026), CTXGAP | Verified from arXiv API metadata and full abstract (2026-12-21, v2) | 37 coding tasks and 4,799 valid probes; no Gemini 4 evaluation claimed; full text not checked for Gemini 4 |
+| S. Zhang et al. (2026), When Local Progress Misleads | Verified from arXiv API metadata and full abstract (2026-12-21, v1) | Controlled early reachability framework; no Gemini 4 evaluation claimed; full text not checked for Gemini 4 |
+| Zhao et al. (2026), SpecBench | Verified from arXiv API metadata and full abstract (2026-12-21, v2) | 30 systems-level tasks; no Gemini 4 evaluation claimed; full text not checked for Gemini 4 |
 | Cuadron et al. (2025) | Verified from arXiv API | Historical 2025 baseline; no Gemini 4 |
 | Lee & See (2004) | Verified from CrossRef query | Human-automation background; full text not read this round |
 | Moore & Healy (2008) | Verified from CrossRef record | Human overconfidence background; full text not read this round |
@@ -168,6 +180,7 @@ The following sources or values were not published as findings. Do not cite them
 - **When Models Vanish (anonymous TMLR submission):** content was present only in an attachment; no attributable authors or final publication metadata. Excluded from the publishable list and retained only as an unverified caution about model and judge dependence, never as evidence or a citation. Its reported numbers are not findings.
 - **Parasuraman & Riley (1997):** CrossRef DOI attempt returned 404; metadata was not verified.
 - **Original ELEPHANT (Cheng et al., 2025, arXiv:2505.13995):** metadata verified via arXiv API, but it was not the assigned candidate and is not included.
+- **Jittham (2026), *Agentic Scaffolding Amplifies Sycophantic Behavior in Large Language Models* (`arXiv:2608.21377v2`):** withdrawn by the author on arXiv ("Withdrawn by the author. The reported results do not correspond to the executed evaluation and are unsupported. The paper should not be cited"). Excluded from citations and findings.
 - **TrussTutor-Bench Posture 4 99.5%:** figure-only in the v2 HTML extraction and not confirmed by text.
 - **Hydrogen safety-report figure values:** overconfidence Figure 5.11, sycophancy figures, agentic honesty figures, and other figure-only values were not present in the extracted text and were not reviewed as images.
 - **NodeSeek exact dates:** approximate and marked † where used in the community list; the disburse entry uses the quoted timestamp.
@@ -206,3 +219,10 @@ Research and bibliographic access gaps do not authorize invented details. Report
 - Bhattacharjee et al. (2026): authors and work confirmed on arXiv. Validity-aware agreement distinguishes appropriate approval from factual sycophancy.
 - OpenCode commit 720f062 (2026-07-15) introduced Gemini-specific system-prompt plugin selection. Commit ea43a16 (2026-08-20) removed the legacy Gemini prompt. On the pinned 2026-12-19 dev revision ea61326689, the prompt optimizer has no Gemini-specific override. Custom providers and third-party harnesses require separate checks.
 - Antigravity Rules and Verification and Guardrails were inspected as official platform documentation. Instruction text is different from enforced tool permissions and hooks.
+
+## Research extension verification — 2026-12-21
+
+- Queried the arXiv API (`https://export.arxiv.org/api/query`) on 2026-12-21 for seven identifiers.
+- Verified metadata and full abstracts for `2511.21654v2` (Gabor et al., 2025; published 2025-11-26, updated 2026-05-17), `2605.21384v2` (Zhao et al., 2026; published 2026-05-20, updated 2026-09-09), `2605.29442v2` (Tang et al., 2026; published 2026-05-28, updated 2026-08-31), `2607.25152v2` (Park & Choi, 2026; published 2026-07-27, updated 2026-09-29; Zenodo concept DOI `10.5281/zenodo.21594735`), `2610.20003v2` (Xu et al., 2026; published 2026-10-14, updated 2026-10-15), and `2612.17897v1` (S. Zhang et al., 2026; published 2026-12-11).
+- Excluded `2608.21377v2` (Jittham, 2026) because the arXiv record carries an author withdrawal notice stating the reported results do not correspond to the executed evaluation and should not be cited.
+- Full texts were not fetched in this pass; no Gemini 4 evaluation or calibration rate is claimed for these six entries.
