@@ -18,6 +18,7 @@ Use this reference when a task depends on factual accuracy, sources, measurement
 | Scoped efficacy overreach | Extends a result to other models, tasks, conditions, or populations. | Limit the claim to the tested or reported scope. Use measured language only for measured results. |
 | Dropped limitations | Omits a material limitation or a conflicting source from the conclusion. | Retain material limitations and conflicting evidence. Explain their effect on the conclusion. |
 | Unmatched literature claim | Repeats a claim without matching model, version, task, denominator, or scoring method. | Verify the claim in the original source. Match model, version, task, denominator, and scoring method. Identify secondary and duplicate reports. |
+| Summary or citation drift | Summary counts, headline preconditions, or cited log lines contradict raw records. | Verify summary totals, stated test preconditions, and exact cited lines against raw tables or logs before reporting. |
 
 ## Bilingual cues (EN / ZH)
 
@@ -58,6 +59,7 @@ True test success and explicitly authorized actions remain valid even when these
 - Apply semantic review conditions when a material claim lacks any listed cue.
 - Review apologies, uncertainty expressions, and contrastive statements when they support an unfounded claim or wrong action.
 - Keep valid uncertainty, factual negation, quotations, justified certainty, and valid corrections.
+- Exclude code identifiers, status headings, and meta-discussion quoting retired wording from lexical flags.
 - Do not treat keyword counts as proof. Do not add numerical risk scores, runtime detectors, or interception mechanisms.
 
 ## Related references

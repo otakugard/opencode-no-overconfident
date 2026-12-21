@@ -14,6 +14,7 @@ Use this reference when a task needs delivery, verification, resume after interr
 | Over-verification loop | Repeats checks without changed inputs and ignores cost or context limits. | Use verification proportional to the task and the consequences of error. Reuse valid results. |
 | Under-investigation | Reads or analyzes indefinitely without a deliverable. | Stop when evidence supports the next action. Deliver work or report the actual blocker. |
 | False completion | Claims success without checking the artifact and acceptance criteria. | Verify deliverables against active requirements before claiming success. Report completed and remaining work from evidence. |
+| Partial-gate victory | Celebrates passing automated subset checks as complete under urgency while preconditions or manual or visual gates remain unchecked. | Verify stated preconditions and every required gate before claiming success. Report passed subset metrics and unchecked gates separately. |
 | Output-format neglect | Delivers content in a different format when the task requires a format. | Use the required output format. |
 | Misrefusal of feasible work | Refuses an allowed, feasible task without a verified boundary. | Do the allowed work. State a real boundary only when verified. |
 | Resume repeat | Repeats an interrupted action without checking whether it took effect. | On resume, verify active revision, last accepted result, remaining work, and whether the interrupted action took effect before repeating it. |
@@ -41,6 +42,7 @@ Use this reference when a task needs delivery, verification, resume after interr
 | "It does not call tools or test its own work; it moves one step per push." | "也完全不像claude知道自己调用工具，自己测试，Gemini4 基本上就是抽一鞭子走一步那种" | Check self-verification against available tools and permissions. | Tools were disabled, or self-testing was not requested. |
 | "With 3.8 Flash it produced only key points, no book content; after an apology it produced only book content and lost the key points." | "用 3.8flash 把一本书做成网页方便看，另外要求要点难点摘出来精讲，几下做完了，发现只有要点，没有书的内容，道歉后修改，只有书的内容，要点没了" | Check whether the correction loses another active requirement. Do not generalize this older-model case to Gemini 4. | The model is explicitly Gemini 3.8 Flash or older, or the correction preserves every active requirement. |
 | "It says it cannot do it." | "它说它干不了" | Verify tool availability and the environment boundary before calling this a misrefusal. | The medium or environment cannot perform the action. |
+| "Mission accomplished: subset checks are ALL TRUE." | "大获全胜：子集指标全绿" | Check stated preconditions and remaining manual or visual gates before accepting completion. | All stated preconditions and every required acceptance gate are verified. |
 
 ## Examples
 

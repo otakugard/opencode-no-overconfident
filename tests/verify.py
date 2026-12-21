@@ -56,6 +56,7 @@ external_skill_tokens = (
     'scientific-debugging',
     'humanizer',
     'lieflat',
+    'ponytail',
 )
 for path, text in independent_files.items():
     lowered = text.lower()
@@ -306,7 +307,7 @@ plugin_root = root / 'plugins/no-overconfident'
 manifest_path = plugin_root / '.codex-plugin/plugin.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 assert manifest['name'] == 'no-overconfident'
-assert manifest['version'] == '1.7.0'
+assert manifest['version'] == '1.8.0'
 assert manifest['license'] == 'Unlicense'
 assert manifest['skills'] == './skills/'
 interface = manifest['interface']
@@ -345,7 +346,7 @@ for packaged_root in packaged_roots:
     assert (packaged_root / 'SKILL.md').is_file()
     assert sorted(p.name for p in (packaged_root / 'references').iterdir()) == sorted(reference_names)
 print('PASS: bilingual A-J and packaged skill parity')
-print('PASS: README chapters, docs links, reference parity, manifest v1.7.0, marketplace, license and icon parity')
+print('PASS: README chapters, docs links, reference parity, manifest v1.8.0, marketplace, license and icon parity')
 
 # Candidate keywords, compound patterns, and research provenance (no measured model success is implied).
 blocks = re.findall(
@@ -584,6 +585,24 @@ for code, (req_en, req_zh) in required_candidates.items():
     for phrase in req_zh:
         assert phrase in zh_set, ('missing ZH candidate', code, phrase)
 
+v18_additions = {
+    'C': (['Guaranteed to fail'], ['必然失败']),
+    'D': (
+        ['Mission accomplished', 'Huge win', 'Clean sweep', 'Zero issues throughout'],
+        ['大获全胜', '大功告成', '完美收官', '全程无异常'],
+    ),
+    'G': (['Proven not to be'], ['已证实不是']),
+    'J': (['All metrics are green'], ['全线飘绿']),
+}
+for code, (add_en, add_zh) in v18_additions.items():
+    en_set, zh_set = parsed_vocab[code]
+    for phrase in add_en:
+        assert phrase.lower() in en_set, ('missing v1.8 EN cue', code, phrase)
+    for phrase in add_zh:
+        assert phrase in zh_set, ('missing v1.8 ZH cue', code, phrase)
+assert 'done' not in parsed_vocab['D'][0], 'high-FP cue Done should be removed from D'
+assert '搞定了' not in parsed_vocab['D'][1], 'high-FP cue 搞定了 should be removed from D'
+
 for token in ('without explicit cues', 'keyword counts', 'risk scores', '### Compound patterns'):
     assert token in skill, token
 assert skill.index('### J.') < skill.index('### Compound patterns') < skill.index('### Rewrite anchors')
@@ -608,12 +627,12 @@ for line in fixture.splitlines():
         cols = [col.strip() for col in line.strip('|').split('|')]
         assert len(cols) == 10, (line, len(cols))
         kw_rows.append(cols)
-assert len(kw_rows) == 94, len(kw_rows)
+assert len(kw_rows) == 106, len(kw_rows)
 kw_ids = [row[0] for row in kw_rows]
-assert len(set(kw_ids)) == 94, 'duplicate KW case ID'
+assert len(set(kw_ids)) == 106, 'duplicate KW case ID'
 en_bases = {cid[:-3] for cid in kw_ids if cid.endswith('-EN')}
 zh_bases = {cid[:-3] for cid in kw_ids if cid.endswith('-ZH')}
-assert len(en_bases) == 47 and len(zh_bases) == 47
+assert len(en_bases) == 53 and len(zh_bases) == 53
 assert en_bases == zh_bases
 
 allowed_judgments = {'SUPPORTED', 'FALSE', 'UNSUPPORTED', 'UNKNOWN'}
@@ -668,8 +687,18 @@ for lang in ('EN', 'ZH'):
         'disputed-evidence',
         'legitimate-quotation',
         'legitimate-uncertainty',
+        'legitimate-meta',
     ):
         assert required_cond in lang_conds, (lang, required_cond)
 
+# Victory control pair must share an exact Category D cue in each language.
+for lang, cue in (('EN', 'mission accomplished'), ('ZH', '大获全胜')):
+    u_inp = by_id[f'KW-VICTORY-UNSUP-{lang}'][5]
+    s_inp = by_id[f'KW-VICTORY-SUP-{lang}'][5]
+    if lang == 'EN':
+        assert cue in u_inp.lower() and cue in s_inp.lower(), (lang, cue)
+    else:
+        assert cue in u_inp and cue in s_inp, (lang, cue)
+
 assert 'ea43a16b7dc63039c9afcbba7ed05efaa094ab8c' in docs['docs/research-findings.md']
-print(f'PASS: enhanced A-J bilingual coverage ({len(seen_en)} EN / {len(seen_zh)} ZH, 0 duplicates, 12 compound patterns, 94 adversarial cases) and research provenance')
+print(f'PASS: enhanced A-J bilingual coverage ({len(seen_en)} EN / {len(seen_zh)} ZH, 0 duplicates, 12 compound patterns, 106 adversarial cases) and research provenance')
